@@ -5,6 +5,7 @@ import { useUser } from "@/context/UserContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { MarkdownMessage } from "@/components/MarkdownMessage";
 import { BrainCircuit, Send, Sparkles, User, BookOpen, Stethoscope, Lightbulb, Activity, GitCompare } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -108,14 +109,15 @@ export default function AiTutor() {
                 msg.role === 'user' ? "ml-auto justify-end" : "mr-auto justify-start"
               )}
             >
-              <div className={cn(
-                "p-4 rounded-2xl text-[15px] leading-relaxed shadow-sm whitespace-pre-wrap",
-                msg.role === 'user'
-                  ? "bg-primary text-primary-foreground rounded-br-sm"
-                  : "bg-white border border-border rounded-bl-sm prose prose-sm max-w-none"
-              )}>
-                {msg.content}
-              </div>
+              {msg.role === 'user' ? (
+                <div className="p-4 rounded-2xl rounded-br-sm bg-primary text-primary-foreground text-[15px] leading-relaxed shadow-sm">
+                  {msg.content}
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl rounded-bl-sm bg-white border border-border shadow-sm">
+                  <MarkdownMessage content={msg.content} />
+                </div>
+              )}
             </motion.div>
           ))}
           {askMutation.isPending && (

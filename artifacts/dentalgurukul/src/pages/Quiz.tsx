@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useLocation } from "wouter";
+import { MarkdownMessage } from "@/components/MarkdownMessage";
 import { getTopic } from "@/data/subjects";
 import { useProgress } from "@/hooks/useProgress";
 import { useAiExplainWrongAnswer } from "@workspace/api-client-react";
@@ -254,11 +255,11 @@ export default function Quiz() {
               {selectedOption !== null && selectedOption !== currentQ.correctIndex && (
                 <div className="mt-4 pt-4 border-t border-red-200/50">
                   {aiExplanation ? (
-                    <div className="bg-white p-4 rounded-lg text-sm text-foreground">
-                      <div className="font-bold text-violet-700 flex items-center gap-2 mb-2">
+                    <div className="bg-white p-4 rounded-lg">
+                      <div className="font-bold text-violet-700 flex items-center gap-2 mb-3">
                         <BrainCircuit className="w-4 h-4" /> AI Tutor Explanation
                       </div>
-                      {aiExplanation}
+                      <MarkdownMessage content={aiExplanation} />
                     </div>
                   ) : (
                     <Button 
