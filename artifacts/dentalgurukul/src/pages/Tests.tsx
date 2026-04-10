@@ -173,23 +173,21 @@ export default function Tests() {
             <CardTitle className="text-base text-amber-800">Topics Due for Revision ({dueRevisions.length})</CardTitle>
           </CardHeader>
           <CardContent>
-            {true ? (
-              <div className="space-y-3">
-                {dueRevisions.map((rev, i) => (
-                  <div key={i} className="flex items-center justify-between p-3 rounded-lg border bg-white border-amber-100">
-                    <div>
-                      <p className="font-medium text-sm">{rev.title}</p>
-                      <p className="text-xs text-amber-700 mt-0.5">Revision overdue</p>
-                    </div>
-                    <Link href={`/quiz/${rev.subjectSlug}/${rev.slug}/posttest`}>
-                      <Button size="sm" className="bg-amber-600 hover:bg-amber-700">
-                        Revise <ChevronRight className="w-3 h-3 ml-1" />
-                      </Button>
-                    </Link>
+            <div className="space-y-3">
+              {dueRevisions.map((rev, i) => (
+                <div key={i} className="flex items-center justify-between p-3 rounded-lg border bg-white border-amber-100">
+                  <div>
+                    <p className="font-medium text-sm">{rev.title}</p>
+                    <p className="text-xs text-amber-700 mt-0.5">Revision overdue</p>
                   </div>
-                ))}
-              </div>
-            ) : null}
+                  <Link href={`/quiz/${rev.subjectSlug}/${rev.slug}/posttest`}>
+                    <Button size="sm" className="bg-amber-600 hover:bg-amber-700">
+                      Revise <ChevronRight className="w-3 h-3 ml-1" />
+                    </Button>
+                  </Link>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}

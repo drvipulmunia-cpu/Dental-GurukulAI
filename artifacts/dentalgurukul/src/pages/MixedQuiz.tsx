@@ -57,7 +57,7 @@ export default function MixedQuiz() {
   const [, setLocation] = useLocation();
   const { progress, addXp } = useProgress();
 
-  const questions = useMemo(() => buildMixedPool(progress), []);
+  const questions = useMemo(() => buildMixedPool(progress), [progress]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);

@@ -38,18 +38,22 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = (email: string, name: string) => {
-    const newUser: User = {
-      id: Math.random().toString(36).substring(7),
-      email,
-      name,
-      year: "",
-      examGoal: "",
-      confidence: 50,
-      weakSubjects: [],
-      isOnboarded: false,
-    };
-    setUserState(newUser);
-    localStorage.setItem("dg_user", JSON.stringify(newUser));
+    const stored = localStorage.getItem("dg_user");
+    const existing: User | null = stored ? (() => { try { return JSON.parse(stored); } catch { return null; } })() : null;
+    const restoredUser: User = (existing && existing.email === email)
+      ? existing
+      : {
+          id: Math.random().toString(36).substring(7),
+          email,
+          name,
+          year: "",
+          examGoal: "",
+          confidence: 50,
+          weakSubjects: [],
+          isOnboarded: false,
+        };
+    setUserState(restoredUser);
+    localStorage.setItem("dg_user", JSON.stringify(restoredUser));
   };
 
   const logout = () => {
