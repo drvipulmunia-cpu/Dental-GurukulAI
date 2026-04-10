@@ -251,7 +251,7 @@ export default function Quiz() {
               )}
               <p className="text-sm opacity-90">{currentQ.explanation}</p>
               
-              {selectedOption !== currentQ.correctIndex && (
+              {selectedOption !== null && selectedOption !== currentQ.correctIndex && (
                 <div className="mt-4 pt-4 border-t border-red-200/50">
                   {aiExplanation ? (
                     <div className="bg-white p-4 rounded-lg text-sm text-foreground">

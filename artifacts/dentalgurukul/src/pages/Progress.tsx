@@ -68,7 +68,9 @@ export default function ProgressDashboard() {
           }
           if (p.revisionDueAt) {
             totalDueRevisions++;
-            if (!isPast(new Date(p.revisionDueAt))) revisedOnTime++;
+            if (isPast(new Date(p.revisionDueAt)) && p.revisedAt && new Date(p.revisedAt) >= new Date(p.revisionDueAt)) {
+              revisedOnTime++;
+            }
           }
           if (p.completed && p.postScore !== null) {
             recentHistory.push({ title: t.title, slug: t.slug, subjectSlug: sub.slug, postScore: p.postScore, attempts: p.attempts || 0, masteryLevel: p.masteryLevel, revisedAt: p.revisedAt });

@@ -70,4 +70,4 @@ The Phase 1 blueprint originally referenced react-router-dom, but `wouter` was c
 - **Subject-Wise Topic Tests**: Toggle-expand panel in Tests.tsx showing per-topic Pre/Post quiz links
 - **Mixed Bag Quiz**: Standalone route `/quiz/mixed` → `MixedQuiz.tsx` (up to 20 shuffled MCQs from all topics, 45s timer, per-subject score breakdown)
 - **Topics Due for Revision**: Auto-surfaced from progress data (shown when revisionDueAt has passed)
-- **Timed Grand Mock**: Placeholder card — marked Coming Soon (requires 240 questions which exceeds Phase 1 content scope)
+- **Timed Grand Mock**: Placeholder card — marked Coming Soon. Phase 1 dataset has ~240 MCQs total (30 topics × 8 MCQs each). The deferral is intentional: a full mock exam requires NEET MDS scoring rules (negative marking, subject weightings, full 3-hour timed environment), which is a Phase 2 feature scope, not a content count limitation.
