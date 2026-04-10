@@ -6,13 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Clock, FileText, BrainCircuit, Activity, ChevronRight, Play, BookOpen, Star, Lock } from "lucide-react";
+import { Clock, FileText, BrainCircuit, Activity, ChevronRight, Play, BookOpen, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isPast } from "date-fns";
 
 export default function Tests() {
   const { progress } = useProgress();
-  const [selectedMode, setSelectedMode] = useState<'subject' | 'mixed' | null>(null);
+  const [selectedMode, setSelectedMode] = useState<'subject' | null>(null);
 
   const getDueRevisions = () => {
     const due: { title: string; slug: string; subjectSlug: string }[] = [];
@@ -95,21 +95,20 @@ export default function Tests() {
           </CardContent>
         </Card>
 
-        <Card
-          className={cn("cursor-pointer transition-all hover:shadow-md", selectedMode === 'mixed' && "border-primary ring-2 ring-primary/20")}
-          onClick={() => setSelectedMode(selectedMode === 'mixed' ? null : 'mixed')}
-        >
-          <CardContent className="p-6 flex items-start gap-4">
-            <div className="bg-violet-100 p-3 rounded-xl shrink-0 mt-1">
-              <BrainCircuit className="w-6 h-6 text-violet-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-bold text-lg mb-1">Revision Mode</h3>
-              <p className="text-sm text-muted-foreground mb-2">Revisit topics due for review and re-take their post-tests to improve mastery.</p>
-              <Badge variant="secondary">{dueRevisions.length} due now</Badge>
-            </div>
-          </CardContent>
-        </Card>
+        <Link href="/quiz/mixed">
+          <Card className="cursor-pointer transition-all hover:shadow-md hover:border-violet-400">
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="bg-violet-100 p-3 rounded-xl shrink-0 mt-1">
+                <BrainCircuit className="w-6 h-6 text-violet-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-bold text-lg mb-1">Mixed Bag Quiz</h3>
+                <p className="text-sm text-muted-foreground mb-2">Up to 20 randomised questions from all 3 subjects, shuffled each time. 45s timer per question.</p>
+                <Badge variant="secondary" className="bg-violet-100 text-violet-800">Start instantly</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
       {/* Subject-Wise Panel */}
@@ -167,17 +166,17 @@ export default function Tests() {
         </Card>
       )}
 
-      {/* Revision Mode Panel */}
-      {selectedMode === 'mixed' && (
-        <Card>
+      {/* Due for Revision Panel (always shown when there are due revisions) */}
+      {dueRevisions.length > 0 && (
+        <Card className="border-amber-200 bg-amber-50/30">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Topics Due for Revision</CardTitle>
+            <CardTitle className="text-base text-amber-800">Topics Due for Revision ({dueRevisions.length})</CardTitle>
           </CardHeader>
           <CardContent>
-            {dueRevisions.length > 0 ? (
+            {true ? (
               <div className="space-y-3">
                 {dueRevisions.map((rev, i) => (
-                  <div key={i} className="flex items-center justify-between p-3 rounded-lg border bg-amber-50 border-amber-100">
+                  <div key={i} className="flex items-center justify-between p-3 rounded-lg border bg-white border-amber-100">
                     <div>
                       <p className="font-medium text-sm">{rev.title}</p>
                       <p className="text-xs text-amber-700 mt-0.5">Revision overdue</p>
@@ -190,13 +189,7 @@ export default function Tests() {
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="text-center py-8 text-muted-foreground">
-                <Star className="w-10 h-10 mx-auto mb-2 opacity-30" />
-                <p className="text-sm font-medium">No revisions due right now!</p>
-                <p className="text-xs mt-1">Complete more post-tests to build your revision schedule.</p>
-              </div>
-            )}
+            ) : null}
           </CardContent>
         </Card>
       )}

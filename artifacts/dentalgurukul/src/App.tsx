@@ -15,6 +15,7 @@ import Topic from "./pages/Topic";
 import Quiz from "./pages/Quiz";
 import Flashcards from "./pages/Flashcards";
 import Tests from "./pages/Tests";
+import MixedQuiz from "./pages/MixedQuiz";
 import AiTutor from "./pages/AiTutor";
 import ProgressDashboard from "./pages/Progress";
 import { AppLayout } from "./components/layout/AppLayout";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/home" component={Home} />
       <Route path="/subjects" component={Subjects} />
       <Route path="/topic/:subjectSlug/:topicSlug" component={Topic} />
+      <Route path="/quiz/mixed" component={MixedQuiz} />
       <Route path="/quiz/:subjectSlug/:topicSlug/:type" component={Quiz} />
       <Route path="/flashcards/:subjectSlug/:topicSlug" component={Flashcards} />
       <Route path="/tests" component={Tests} />

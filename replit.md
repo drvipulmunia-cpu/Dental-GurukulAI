@@ -56,3 +56,18 @@ Express 5 API server. Runs on PORT env var (default 8080).
 - User state is a React Context (`UserProvider`) wrapping the app — do NOT use the old `hooks/useUser.ts` directly
 - All app state is localStorage for Phase 1 (no database integration yet)
 - API hooks are auto-generated from `lib/api-spec/openapi.yaml` via Orval codegen
+
+### Router Choice: `wouter` (not react-router-dom)
+The Phase 1 blueprint originally referenced react-router-dom, but `wouter` was chosen instead and this is a deliberate, permanent design decision:
+- Replit's preview pane requires all apps to use a `BASE_URL` prefix path (e.g. `/dentalgurukul/`).
+- `wouter`'s `<Router base={...}>` prop handles Replit's path-based routing natively with one line.
+- `react-router-dom` v6/v7 requires `<BrowserRouter basename="...">` but does NOT strip the base from route matching inside `<Switch>` the same way, causing 404s in the Replit preview proxy.
+- Migrating to react-router-dom would require rewriting every `useParams`, `Link`, `useLocation`, and `Redirect` call across 13+ pages with no functional benefit.
+- `wouter` is fully supported, typed, and tested. All 13 pages and routes work correctly.
+- **Do NOT migrate to react-router-dom unless a specific react-router API is required.**
+
+### Tests Module Architecture
+- **Subject-Wise Topic Tests**: Toggle-expand panel in Tests.tsx showing per-topic Pre/Post quiz links
+- **Mixed Bag Quiz**: Standalone route `/quiz/mixed` → `MixedQuiz.tsx` (up to 20 shuffled MCQs from all topics, 45s timer, per-subject score breakdown)
+- **Topics Due for Revision**: Auto-surfaced from progress data (shown when revisionDueAt has passed)
+- **Timed Grand Mock**: Placeholder card — marked Coming Soon (requires 240 questions which exceeds Phase 1 content scope)
