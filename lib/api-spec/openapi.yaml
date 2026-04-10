@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: ai
+    description: AI Tutor operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,59 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /ai/ask:
+    post:
+      operationId: aiAsk
+      tags: [ai]
+      summary: Ask the AI tutor a dental question
+      description: Sends a dental question to the AI tutor with context and mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiAskBody"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAskResponse"
+        "500":
+          description: AI error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiError"
+
+  /ai/explain-wrong-answer:
+    post:
+      operationId: aiExplainWrongAnswer
+      tags: [ai]
+      summary: Explain why a quiz answer was wrong
+      description: Given a question, selected option, and correct option, explain the difference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiExplainWrongAnswerBody"
+      responses:
+        "200":
+          description: AI explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAskResponse"
+        "500":
+          description: AI error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiError"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +89,73 @@ components:
       required:
         - status
 
+    AiAskBody:
+      type: object
+      properties:
+        question:
+          type: string
+          description: The user's question or prompt
+        topic:
+          type: string
+          description: Current topic context (optional)
+        subject:
+          type: string
+          description: Current subject context (optional)
+        mode:
+          type: string
+          enum: [simple, standard, exam, viva, mnemonic, revision, clinical, compare]
+          description: AI response mode
+        userLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          description: Student's level
+        compareWith:
+          type: string
+          description: Second topic for compare mode (optional)
+      required:
+        - question
+        - mode
+
+    AiExplainWrongAnswerBody:
+      type: object
+      properties:
+        question:
+          type: string
+          description: The MCQ question text
+        selectedOption:
+          type: string
+          description: The option the student selected (wrong)
+        correctOption:
+          type: string
+          description: The correct answer
+        topic:
+          type: string
+          description: Topic context
+        explanation:
+          type: string
+          description: Base explanation from the content
+      required:
+        - question
+        - selectedOption
+        - correctOption
+
+    AiAskResponse:
+      type: object
+      properties:
+        response:
+          type: string
+          description: The AI-generated text response
+        mode:
+          type: string
+          description: The mode used for the response
+      required:
+        - response
+        - mode
+
+    AiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

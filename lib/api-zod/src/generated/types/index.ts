@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./aiAskBody";
+export * from "./aiAskBodyMode";
+export * from "./aiAskBodyUserLevel";
+export * from "./aiAskResponse";
+export * from "./aiError";
+export * from "./aiExplainWrongAnswerBody";
 export * from "./healthStatus";

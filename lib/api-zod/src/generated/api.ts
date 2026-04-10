@@ -14,3 +14,63 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Sends a dental question to the AI tutor with context and mode
+ * @summary Ask the AI tutor a dental question
+ */
+export const AiAskBody = zod.object({
+  question: zod.string().describe("The user's question or prompt"),
+  topic: zod.string().optional().describe("Current topic context (optional)"),
+  subject: zod
+    .string()
+    .optional()
+    .describe("Current subject context (optional)"),
+  mode: zod
+    .enum([
+      "simple",
+      "standard",
+      "exam",
+      "viva",
+      "mnemonic",
+      "revision",
+      "clinical",
+      "compare",
+    ])
+    .describe("AI response mode"),
+  userLevel: zod
+    .enum(["beginner", "intermediate", "advanced"])
+    .optional()
+    .describe("Student's level"),
+  compareWith: zod
+    .string()
+    .optional()
+    .describe("Second topic for compare mode (optional)"),
+});
+
+export const AiAskResponse = zod.object({
+  response: zod.string().describe("The AI-generated text response"),
+  mode: zod.string().describe("The mode used for the response"),
+});
+
+/**
+ * Given a question, selected option, and correct option, explain the difference
+ * @summary Explain why a quiz answer was wrong
+ */
+export const AiExplainWrongAnswerBody = zod.object({
+  question: zod.string().describe("The MCQ question text"),
+  selectedOption: zod
+    .string()
+    .describe("The option the student selected (wrong)"),
+  correctOption: zod.string().describe("The correct answer"),
+  topic: zod.string().optional().describe("Topic context"),
+  explanation: zod
+    .string()
+    .optional()
+    .describe("Base explanation from the content"),
+});
+
+export const AiExplainWrongAnswerResponse = zod.object({
+  response: zod.string().describe("The AI-generated text response"),
+  mode: zod.string().describe("The mode used for the response"),
+});

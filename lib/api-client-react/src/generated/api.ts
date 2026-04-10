@@ -5,18 +5,27 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  AiAskBody,
+  AiAskResponse,
+  AiError,
+  AiExplainWrongAnswerBody,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +108,178 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Sends a dental question to the AI tutor with context and mode
+ * @summary Ask the AI tutor a dental question
+ */
+export const getAiAskUrl = () => {
+  return `/api/ai/ask`;
+};
+
+export const aiAsk = async (
+  aiAskBody: AiAskBody,
+  options?: RequestInit,
+): Promise<AiAskResponse> => {
+  return customFetch<AiAskResponse>(getAiAskUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(aiAskBody),
+  });
+};
+
+export const getAiAskMutationOptions = <
+  TError = ErrorType<AiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof aiAsk>>,
+    TError,
+    { data: BodyType<AiAskBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof aiAsk>>,
+  TError,
+  { data: BodyType<AiAskBody> },
+  TContext
+> => {
+  const mutationKey = ["aiAsk"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof aiAsk>>,
+    { data: BodyType<AiAskBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return aiAsk(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AiAskMutationResult = NonNullable<
+  Awaited<ReturnType<typeof aiAsk>>
+>;
+export type AiAskMutationBody = BodyType<AiAskBody>;
+export type AiAskMutationError = ErrorType<AiError>;
+
+/**
+ * @summary Ask the AI tutor a dental question
+ */
+export const useAiAsk = <
+  TError = ErrorType<AiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof aiAsk>>,
+    TError,
+    { data: BodyType<AiAskBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof aiAsk>>,
+  TError,
+  { data: BodyType<AiAskBody> },
+  TContext
+> => {
+  return useMutation(getAiAskMutationOptions(options));
+};
+
+/**
+ * Given a question, selected option, and correct option, explain the difference
+ * @summary Explain why a quiz answer was wrong
+ */
+export const getAiExplainWrongAnswerUrl = () => {
+  return `/api/ai/explain-wrong-answer`;
+};
+
+export const aiExplainWrongAnswer = async (
+  aiExplainWrongAnswerBody: AiExplainWrongAnswerBody,
+  options?: RequestInit,
+): Promise<AiAskResponse> => {
+  return customFetch<AiAskResponse>(getAiExplainWrongAnswerUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(aiExplainWrongAnswerBody),
+  });
+};
+
+export const getAiExplainWrongAnswerMutationOptions = <
+  TError = ErrorType<AiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof aiExplainWrongAnswer>>,
+    TError,
+    { data: BodyType<AiExplainWrongAnswerBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof aiExplainWrongAnswer>>,
+  TError,
+  { data: BodyType<AiExplainWrongAnswerBody> },
+  TContext
+> => {
+  const mutationKey = ["aiExplainWrongAnswer"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof aiExplainWrongAnswer>>,
+    { data: BodyType<AiExplainWrongAnswerBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return aiExplainWrongAnswer(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AiExplainWrongAnswerMutationResult = NonNullable<
+  Awaited<ReturnType<typeof aiExplainWrongAnswer>>
+>;
+export type AiExplainWrongAnswerMutationBody =
+  BodyType<AiExplainWrongAnswerBody>;
+export type AiExplainWrongAnswerMutationError = ErrorType<AiError>;
+
+/**
+ * @summary Explain why a quiz answer was wrong
+ */
+export const useAiExplainWrongAnswer = <
+  TError = ErrorType<AiError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof aiExplainWrongAnswer>>,
+    TError,
+    { data: BodyType<AiExplainWrongAnswerBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof aiExplainWrongAnswer>>,
+  TError,
+  { data: BodyType<AiExplainWrongAnswerBody> },
+  TContext
+> => {
+  return useMutation(getAiExplainWrongAnswerMutationOptions(options));
+};

@@ -8,3 +8,70 @@
 export interface HealthStatus {
   status: string;
 }
+
+/**
+ * AI response mode
+ */
+export type AiAskBodyMode = (typeof AiAskBodyMode)[keyof typeof AiAskBodyMode];
+
+export const AiAskBodyMode = {
+  simple: "simple",
+  standard: "standard",
+  exam: "exam",
+  viva: "viva",
+  mnemonic: "mnemonic",
+  revision: "revision",
+  clinical: "clinical",
+  compare: "compare",
+} as const;
+
+/**
+ * Student's level
+ */
+export type AiAskBodyUserLevel =
+  (typeof AiAskBodyUserLevel)[keyof typeof AiAskBodyUserLevel];
+
+export const AiAskBodyUserLevel = {
+  beginner: "beginner",
+  intermediate: "intermediate",
+  advanced: "advanced",
+} as const;
+
+export interface AiAskBody {
+  /** The user's question or prompt */
+  question: string;
+  /** Current topic context (optional) */
+  topic?: string;
+  /** Current subject context (optional) */
+  subject?: string;
+  /** AI response mode */
+  mode: AiAskBodyMode;
+  /** Student's level */
+  userLevel?: AiAskBodyUserLevel;
+  /** Second topic for compare mode (optional) */
+  compareWith?: string;
+}
+
+export interface AiExplainWrongAnswerBody {
+  /** The MCQ question text */
+  question: string;
+  /** The option the student selected (wrong) */
+  selectedOption: string;
+  /** The correct answer */
+  correctOption: string;
+  /** Topic context */
+  topic?: string;
+  /** Base explanation from the content */
+  explanation?: string;
+}
+
+export interface AiAskResponse {
+  /** The AI-generated text response */
+  response: string;
+  /** The mode used for the response */
+  mode: string;
+}
+
+export interface AiError {
+  error: string;
+}
