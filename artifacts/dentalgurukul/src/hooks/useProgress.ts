@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { subjectsData } from '@/data/subjects';
 
 type MasteryLevel = 'weak' | 'developing' | 'good' | 'mastered';
 
@@ -203,6 +204,18 @@ export function useProgress() {
     return q.dueCardIndices;
   };
 
+  const getTopicSubjectMap = (): Record<string, string> => {
+    const map: Record<string, string> = {};
+    subjectsData.forEach(s => {
+      s.units.forEach(u => {
+        u.topics.forEach(t => {
+          map[t.slug] = s.slug;
+        });
+      });
+    });
+    return map;
+  };
+
   const getBadges = (): string[] => {
     const badges: string[] = [];
     if (streak >= 3) badges.push('Streak Master');
@@ -211,15 +224,17 @@ export function useProgress() {
     const masteredTopics = Object.values(progress).filter(p => p.masteryLevel === 'mastered').length;
     if (masteredTopics >= 5) badges.push('Knowledge Explorer');
 
+    const topicSubjectMap = getTopicSubjectMap();
     let histologyMastered = 0;
     let pathologyMastered = 0;
     let anatomyMastered = 0;
 
-    Object.keys(progress).forEach(k => {
-      if (progress[k].masteryLevel === 'mastered') {
-        if (k.includes('histology')) histologyMastered++;
-        if (k.includes('oral-pathology')) pathologyMastered++;
-        if (k.includes('dental-anatomy')) anatomyMastered++;
+    Object.keys(progress).forEach(topicSlug => {
+      if (progress[topicSlug].masteryLevel === 'mastered') {
+        const subjectSlug = topicSubjectMap[topicSlug];
+        if (subjectSlug === 'dental-histology') histologyMastered++;
+        if (subjectSlug === 'oral-pathology') pathologyMastered++;
+        if (subjectSlug === 'dental-anatomy') anatomyMastered++;
       }
     });
 

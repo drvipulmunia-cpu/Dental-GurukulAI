@@ -15,8 +15,11 @@ export default function Login() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    login(email, email.split("@")[0]);
-    setLocation(user?.isOnboarded ? "/home" : "/onboarding");
+    const stored = localStorage.getItem("dg_user");
+    const existingUser = stored ? JSON.parse(stored) : null;
+    login(email, existingUser?.name || email.split("@")[0]);
+    const isOnboarded = existingUser?.email === email && existingUser?.isOnboarded;
+    setLocation(isOnboarded ? "/home" : "/onboarding");
   };
 
   return (
