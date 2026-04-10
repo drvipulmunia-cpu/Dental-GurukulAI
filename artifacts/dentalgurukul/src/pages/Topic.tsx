@@ -6,7 +6,7 @@ import { useAiAsk } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen } from "lucide-react";
+import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 export default function Topic() {
@@ -175,6 +175,57 @@ export default function Topic() {
                 dangerouslySetInnerHTML={{ __html: topic.notes }}
               />
             </section>
+
+            {/* YouTube Video Slot */}
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border pb-2">
+                <Youtube className="w-6 h-6 text-red-600" /> Video Reference
+              </h2>
+              <div className="aspect-video rounded-xl overflow-hidden border border-border bg-gray-100 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                <Youtube className="w-12 h-12 text-red-400" />
+                <p className="text-sm font-medium">Video lecture for <strong>{topic.title}</strong></p>
+                <a
+                  href={`https://www.youtube.com/results?search_query=dental+${encodeURIComponent(topic.title)}+lecture+BDS`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-primary underline"
+                >
+                  Search YouTube →
+                </a>
+              </div>
+            </section>
+
+            {/* Key Definitions */}
+            {topic.keyPoints.length > 0 && (
+              <section className="space-y-4">
+                <h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border pb-2">
+                  <Key className="w-6 h-6 text-violet-600" /> Key Definitions
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {topic.keyPoints.map((kp, i) => (
+                    <div key={i} className="p-3 bg-violet-50 rounded-lg border border-violet-100 text-sm text-violet-900">
+                      <span className="font-bold text-violet-700 mr-2">{i + 1}.</span>{kp}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Related Topics */}
+            {topic.relatedTopics.length > 0 && (
+              <section className="space-y-3">
+                <h2 className="text-xl font-bold flex items-center gap-2 border-b border-border pb-2">
+                  <Link2 className="w-5 h-5 text-blue-600" /> Related Topics
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {topic.relatedTopics.map((rt, i) => (
+                    <span key={i} className="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-sm font-medium">
+                      {rt}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {(topic.mnemonics.length > 0 || topic.keyPoints.length > 0) && (
               <div className="grid sm:grid-cols-2 gap-6">

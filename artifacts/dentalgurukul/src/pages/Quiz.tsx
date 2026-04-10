@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useLocation } from "wouter";
 import { getTopic } from "@/data/subjects";
 import { useProgress } from "@/hooks/useProgress";
@@ -6,9 +6,11 @@ import { useAiExplainWrongAnswer } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { BrainCircuit, CheckCircle2, XCircle, ChevronRight, Play } from "lucide-react";
+import { BrainCircuit, CheckCircle2, XCircle, ChevronRight, Timer } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const QUESTION_TIME_LIMIT = 45;
 
 export default function Quiz() {
   const params = useParams();
@@ -27,19 +29,45 @@ export default function Quiz() {
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [aiExplanation, setAiExplanation] = useState<string | null>(null);
+  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME_LIMIT);
+  const [timedOut, setTimedOut] = useState(false);
 
   if (!topic) return <div>Topic not found</div>;
 
   const questions = type === 'pretest' ? topic.preTestQuestions : topic.postTestQuestions;
   const currentQ = questions[currentIndex];
 
+  const handleTimeUp = useCallback(() => {
+    if (!isAnswered) {
+      setIsAnswered(true);
+      setSelectedOption(null);
+      setTimedOut(true);
+    }
+  }, [isAnswered]);
+
+  useEffect(() => {
+    setTimeLeft(QUESTION_TIME_LIMIT);
+    setTimedOut(false);
+  }, [currentIndex]);
+
+  useEffect(() => {
+    if (isAnswered || isFinished) return;
+    if (timeLeft <= 0) {
+      handleTimeUp();
+      return;
+    }
+    const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [timeLeft, isAnswered, isFinished, handleTimeUp]);
+
   const handleSelect = (idx: number) => {
     if (isAnswered) return;
     setSelectedOption(idx);
     setIsAnswered(true);
+    setTimedOut(false);
 
     if (idx === currentQ.correctIndex) {
-      setScore(score + 1);
+      setScore(prev => prev + 1);
     }
   };
 
@@ -50,7 +78,7 @@ export default function Quiz() {
       setIsAnswered(false);
       setAiExplanation(null);
     } else {
-      const finalScore = Math.round(((score + (selectedOption === currentQ.correctIndex ? 1 : 0)) / questions.length) * 100);
+      const finalScore = Math.round((score / questions.length) * 100);
       recordQuizScore(topicSlug, type, finalScore);
       setIsFinished(true);
     }
@@ -130,7 +158,17 @@ export default function Quiz() {
             <span className="mx-2">/</span>
             <span>{questions.length}</span>
           </div>
-          <div className="w-[70px]"></div>
+          <div className={cn(
+            "flex items-center gap-1.5 font-bold tabular-nums px-3 py-1.5 rounded-full text-sm",
+            isAnswered
+              ? "bg-gray-100 text-muted-foreground"
+              : timeLeft <= 10
+              ? "bg-red-100 text-red-700 animate-pulse"
+              : "bg-amber-50 text-amber-700"
+          )}>
+            <Timer className="w-4 h-4" />
+            {timeLeft}s
+          </div>
         </div>
 
         <Progress value={((currentIndex) / questions.length) * 100} className="mb-8" />
@@ -206,8 +244,11 @@ export default function Quiz() {
                 : "bg-red-50 border-red-200 text-red-900"
             )}>
               <h3 className="font-bold mb-2 flex items-center gap-2">
-                {selectedOption === currentQ.correctIndex ? "Correct!" : "Incorrect"}
+                {timedOut ? "Time's Up!" : selectedOption === currentQ.correctIndex ? "Correct!" : "Incorrect"}
               </h3>
+              {timedOut && (
+                <p className="text-sm mb-2 font-medium">Correct answer: <span className="underline">{currentQ.options[currentQ.correctIndex]}</span></p>
+              )}
               <p className="text-sm opacity-90">{currentQ.explanation}</p>
               
               {selectedOption !== currentQ.correctIndex && (

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useAiAsk } from "@workspace/api-client-react";
 import type { AiAskBodyMode } from "@workspace/api-client-react";
+import { useUser } from "@/context/UserContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -31,10 +32,12 @@ const QUICK_ACTIONS: QuickAction[] = [
 ];
 
 export default function AiTutor() {
+  const { user } = useUser();
   const [messages, setMessages] = useState<Message[]>([
     { role: 'ai', content: 'Hello! I am your DentalGurukul AI Mentor. What topic would you like to discuss today?' }
   ]);
   const [input, setInput] = useState("");
+  const [currentTopic, setCurrentTopic] = useState<string>("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const askMutation = useAiAsk();
 
@@ -50,6 +53,11 @@ export default function AiTutor() {
     const userMsg = prefix ? `${prefix} ${text}` : text;
     const displayMsg = prefix ? `[${mode.charAt(0).toUpperCase() + mode.slice(1)} mode] ${text}` : text;
 
+    if (!currentTopic && text.trim()) {
+      const words = text.trim().split(' ').slice(0, 5).join(' ');
+      setCurrentTopic(words);
+    }
+
     setMessages(prev => [...prev, { role: 'user', content: displayMsg }]);
     setInput("");
 
@@ -57,6 +65,8 @@ export default function AiTutor() {
       data: {
         question: userMsg,
         mode,
+        topic: currentTopic || text.slice(0, 80),
+        subject: user?.examGoal ? `Student context: ${user.year || 'BDS'} student preparing for ${user.examGoal}` : undefined,
       }
     }, {
       onSuccess: (data) => {

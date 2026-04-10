@@ -554,6 +554,159 @@ Each division can be a <strong>subdivision</strong> if the malocclusion affects 
             ],
           },
         ]
+      },
+      {
+        id: 'da-u2',
+        title: 'TMJ & Occlusal Concepts',
+        topics: [
+          {
+            slug: 'tmj-anatomy',
+            title: 'Temporomandibular Joint (TMJ) Anatomy',
+            shortDescription: 'Anatomy, movements, and clinical significance of the TMJ.',
+            difficulty: 'medium',
+            estimatedMinutes: 30,
+            yearTag: 'BDS2',
+            highYield: true,
+            learningObjectives: [
+              'Describe the bony and soft-tissue components of the TMJ',
+              'Explain the articular disc and its attachments',
+              'List the movements of the mandible and muscles responsible',
+              'Understand clinical features of TMD',
+            ],
+            notes: `<h2>Temporomandibular Joint (TMJ)</h2>
+<h3>Classification</h3>
+<p>The TMJ is a <strong>ginglymoarthrodial joint</strong> — it is both a hinge (ginglymoid) and a sliding (arthrodial) joint. It is a bilateral diarthrodial synovial joint.</p>
+<h3>Bony Components</h3>
+<p>1. <strong>Articular (mandibular) condyle</strong>: convex head of the mandible; covered by fibrocartilage (not hyaline cartilage).<br/>
+2. <strong>Articular tubercle (eminence)</strong>: convex bony process on the temporal bone — the functional load-bearing surface.<br/>
+3. <strong>Mandibular (glenoid) fossa</strong>: concave area of the temporal bone; thin bone — not a load-bearing surface.</p>
+<h3>Articular Disc (Meniscus)</h3>
+<p>Fibrous (not hyaline cartilage) biconcave disc that divides the joint into two compartments:<br/>
+<strong>Upper compartment</strong>: translatory (gliding) movement — forward movement (protrusion).<br/>
+<strong>Lower compartment</strong>: rotational (hinge) movement — mouth opening initial phase.<br/>
+The disc is attached posteriorly to the bilaminar zone (retrodiscal tissue) and anteriorly to the superior head of the lateral pterygoid muscle.</p>
+<h3>Mandibular Movements</h3>
+<p><strong>Depression (opening)</strong>: Lateral pterygoid (inferior head), digastric, mylohyoid, geniohyoid.<br/>
+<strong>Elevation (closing)</strong>: Masseter, medial pterygoid, temporalis.<br/>
+<strong>Protrusion</strong>: Lateral pterygoid (both heads), medial pterygoid.<br/>
+<strong>Retrusion</strong>: Posterior fibers of temporalis, digastric.<br/>
+<strong>Lateral excursion (chewing)</strong>: Contralateral lateral pterygoid (working side).</p>
+<h3>Clinical Relevance</h3>
+<p>TMD (Temporomandibular Disorders): Click on opening (disc displacement with reduction), limited opening, muscle pain. Internal derangement — disc displacement without reduction = closed lock.</p>`,
+            keyPoints: [
+              'TMJ = ginglymoarthrodial joint (hinge + gliding)',
+              'Covered by fibrocartilage (not hyaline cartilage)',
+              'Articular disc divides joint into upper (gliding) and lower (rotation) compartments',
+              'Lateral pterygoid opens the jaw; masseter + temporalis close it',
+              'Bilaminar zone = retrodiscal tissue — most sensitive area',
+              'Internal derangement: disc displaced anteriorly — causes clicking or locking',
+            ],
+            mnemonics: [
+              '"Lateral = Lowers the mandible (opens mouth)" — Lateral pterygoid opens jaw',
+              '"MELT: Masseter Elevates the Lower jaw, Temporalis"',
+            ],
+            clinicalRelevance: 'TMD affects 10-15% of adults. Bruxism (teeth grinding) is a major TMJ stressor. Disc displacement with reduction: click on opening. Without reduction: closed lock with limited opening. Always check TMJ in orthodontic and occlusion patients.',
+            vivaQuestions: [
+              { q: 'What type of joint is the TMJ?', a: 'The TMJ is a ginglymoarthrodial joint — it is both a hinge (ginglymoid) and a gliding (arthrodial) joint. It is a bilateral diarthrodial synovial joint unique in that both joints must function simultaneously.' },
+              { q: 'What is the articular disc made of, and what are the two compartments?', a: 'The articular disc (meniscus) is made of dense fibrocartilage (not hyaline). It divides the joint into: upper compartment (allows translatory/gliding movement — protrusion) and lower compartment (allows rotational/hinge movement — mouth opening).' },
+              { q: 'Which muscle opens the mouth?', a: 'The lateral pterygoid muscle (inferior head) is the primary mouth opener, along with suprahyoid muscles (digastric, mylohyoid, geniohyoid). The masseter, medial pterygoid, and temporalis close the mouth.' },
+            ],
+            relatedTopics: ['Mandibular Movements', 'Occlusion', 'Temporomandibular Disorders'],
+            preTestQuestions: [
+              { id: 'tmj-pre1', question: 'The TMJ articular surfaces are covered by:', options: ['Hyaline cartilage', 'Fibrocartilage', 'Elastic cartilage', 'Yellow cartilage'], correctIndex: 1, explanation: 'Unlike most synovial joints, the TMJ articular surfaces are covered by fibrocartilage, not hyaline cartilage.' },
+              { id: 'tmj-pre2', question: 'Which compartment of the TMJ allows translatory (gliding) movement?', options: ['Lower compartment', 'Upper compartment', 'Both equally', 'Neither'], correctIndex: 1, explanation: 'The upper compartment allows translatory (gliding/sliding) movement — protrusion and retrusion. The lower compartment allows rotational (hinge) movement.' },
+              { id: 'tmj-pre3', question: 'Which muscle is primarily responsible for opening the mouth?', options: ['Masseter', 'Temporalis', 'Lateral pterygoid (inferior head)', 'Medial pterygoid'], correctIndex: 2, explanation: 'The inferior head of the lateral pterygoid muscle is the primary opener of the mandible, aided by the suprahyoid muscles.' },
+            ],
+            postTestQuestions: [
+              { id: 'tmj-post1', question: 'The glenoid (mandibular) fossa is:', options: ['The primary load-bearing surface of the TMJ', 'Thin bone — not a primary load-bearing surface', 'Covered by hyaline cartilage', 'Located on the mandible'], correctIndex: 1, explanation: 'The glenoid fossa has thin bone and is NOT the primary load-bearing surface. The articular eminence (tubercle) bears the load during function.' },
+              { id: 'tmj-post2', question: 'The articular disc is attached anteriorly to:', options: ['Masseter', 'Superior head of lateral pterygoid', 'Medial pterygoid', 'Bilaminar zone'], correctIndex: 1, explanation: 'The articular disc is attached anteriorly to the superior head of the lateral pterygoid muscle, which explains how disc displacement forward (anterior disc displacement) can occur.' },
+              { id: 'tmj-post3', question: 'Clicking sound on opening of the mouth suggests:', options: ['Ankylosis', 'Disc displacement with reduction', 'Closed lock', 'Fracture of condyle'], correctIndex: 1, explanation: 'A click on opening suggests disc displacement with reduction — the disc is anteriorly displaced but clicks back into position as the mouth opens.' },
+              { id: 'tmj-post4', question: 'Which movement occurs in the lower compartment of the TMJ?', options: ['Protrusion', 'Retrusion', 'Rotation (hinge)', 'Lateral excursion'], correctIndex: 2, explanation: 'The lower compartment (condyle–disc interface) allows rotational/hinge movement during initial mouth opening.' },
+              { id: 'tmj-post5', question: 'The retrodiscal tissue (bilaminar zone) is located:', options: ['Anterior to the disc', 'Posterior to the disc', 'Superior to the disc', 'Inferior to the disc'], correctIndex: 1, explanation: 'The bilaminar zone (retrodiscal tissue) is located posterior to the articular disc. It is highly vascular and innervated, making it the most pain-sensitive area in the TMJ.' },
+            ],
+            flashcards: [
+              { front: 'TMJ type', back: 'Ginglymoarthrodial — both hinge (lower compartment) and gliding (upper compartment)' },
+              { front: 'Articular surface covering in TMJ', back: 'Fibrocartilage (NOT hyaline cartilage)' },
+              { front: 'Upper compartment function', back: 'Translation (gliding) — protrusion/retrusion' },
+              { front: 'Lower compartment function', back: 'Rotation (hinge) — mouth opening/closing' },
+              { front: 'Primary mouth opener muscle', back: 'Inferior head of lateral pterygoid + suprahyoid muscles' },
+              { front: 'Jaw closers', back: 'Masseter, medial pterygoid, temporalis' },
+              { front: 'Disc displacement with reduction → sign', back: 'Click on opening' },
+            ],
+          },
+          {
+            slug: 'deciduous-teeth',
+            title: 'Primary (Deciduous) Dentition',
+            shortDescription: 'Morphology, chronology, and clinical differences of deciduous teeth.',
+            difficulty: 'medium',
+            estimatedMinutes: 25,
+            yearTag: 'BDS1',
+            highYield: true,
+            learningObjectives: [
+              'List the 20 primary teeth and their eruption sequence',
+              'Describe the morphological differences from permanent teeth',
+              'Explain the importance of primary teeth in development',
+              'Identify primary teeth by FDI, Universal, and Palmer notation',
+            ],
+            notes: `<h2>Primary (Deciduous) Dentition</h2>
+<h3>Overview</h3>
+<p>The primary dentition consists of <strong>20 teeth</strong>: 8 incisors (4 central, 4 lateral), 4 canines, and 8 molars (4 first molars, 4 second molars). There are no premolars in the primary dentition.</p>
+<h3>Eruption Sequence (approximate)</h3>
+<p>Lower central incisor (6–10 months) → Upper central incisor (8–12 months) → Upper/Lower lateral incisors (9–16 months) → Upper/Lower canines (16–23 months) → First molars (13–19 months) → Second molars (25–33 months).<br/>
+<strong>Mnemonic:</strong> "I Chew Meat" — Incisors, Canines, Molars (sequential groups).</p>
+<h3>Notation</h3>
+<p><strong>FDI</strong>: Quadrants 5–8 (55=upper right central, 85=lower right central).<br/>
+<strong>Universal</strong>: Letters A–T (A=upper right second molar, T=lower right second molar).<br/>
+<strong>Palmer</strong>: Letters a–e in each quadrant (a=central incisor, e=second molar).</p>
+<h3>Morphological Differences from Permanent Teeth</h3>
+<p>1. Smaller and lighter in color (more bluish-white)<br/>
+2. <strong>Constricted cervical region</strong> (prominent cervical ridge)<br/>
+3. <strong>Thinner enamel and dentin</strong> (1–2 mm thick vs 2–3 mm in permanent)<br/>
+4. <strong>Larger pulp chambers</strong> relative to crown size (greater risk of pulp exposure)<br/>
+5. Primary molars have <strong>more divergent roots</strong> that flare widely to accommodate the developing permanent premolar bud beneath<br/>
+6. No cusp of Carabelli in primary first molars typically</p>
+<h3>Importance of Primary Teeth</h3>
+<p>Primary teeth maintain space for permanent successors, guide eruption, aid in chewing, speech, and esthetics. Premature loss causes space loss and eruption problems for permanent teeth.</p>`,
+            keyPoints: [
+              '20 primary teeth total — incisors, canines, molars (no premolars)',
+              'Enamel and dentin are thinner; pulp chambers are proportionally larger',
+              'Prominent cervical ridge (cervical constriction) is a key morphological feature',
+              'Primary molar roots are more divergent to accommodate permanent buds',
+              'FDI quadrant code: 5=upper right, 6=upper left, 7=lower left, 8=lower right',
+              'First eruption: lower central incisor at ~6–10 months',
+            ],
+            mnemonics: [
+              '"I Come More" — Incisors (6–12 mo), Canines (16–23 mo), Molars (13–33 mo)',
+              '"PALE" — Primary teeth are Paler, thinner, with All-big pulps, Less enamel, and divergEnt roots',
+            ],
+            clinicalRelevance: 'Premature primary tooth loss leads to space loss, crowding, and eruption problems. Pulp therapy (pulpotomy/pulpectomy) is common due to large pulp chambers and rapid caries progression. Careful extraction technique is needed to avoid damaging the permanent successor bud beneath.',
+            vivaQuestions: [
+              { q: 'How many primary teeth are there and what types?', a: '20 primary teeth: 4 central incisors, 4 lateral incisors, 4 canines, 4 first molars, 4 second molars. No premolars exist in primary dentition.' },
+              { q: 'What are the key morphological differences between primary and permanent teeth?', a: 'Primary teeth: smaller and more bluish-white, thinner enamel and dentin (1–2 mm), proportionally larger pulp chambers, prominent cervical ridge (constriction), more divergent roots (primary molars), and no cusp of Carabelli typically.' },
+            ],
+            relatedTopics: ['Tooth Numbering Systems', 'Permanent Dentition', 'Dental Development'],
+            preTestQuestions: [
+              { id: 'dt-pre1', question: 'How many teeth are in the primary dentition?', options: ['16', '20', '24', '28'], correctIndex: 1, explanation: 'The primary dentition has 20 teeth: 8 incisors, 4 canines, and 8 molars. There are no premolars.' },
+              { id: 'dt-pre2', question: 'The first primary tooth to erupt is usually the:', options: ['Upper central incisor', 'Lower central incisor', 'Lower lateral incisor', 'Upper first molar'], correctIndex: 1, explanation: 'The lower central incisor is typically the first primary tooth to erupt, around 6–10 months of age.' },
+              { id: 'dt-pre3', question: 'Primary teeth, compared to permanent teeth, have:', options: ['Thicker enamel', 'Smaller pulp chambers', 'More divergent roots', 'Less cervical constriction'], correctIndex: 2, explanation: 'Primary molar roots are more widely divergent to accommodate the developing permanent premolar bud beneath them.' },
+            ],
+            postTestQuestions: [
+              { id: 'dt-post1', question: 'In the FDI notation, the upper right quadrant primary teeth are numbered:', options: ['11–18', '21–28', '51–55', '61–65'], correctIndex: 2, explanation: 'In FDI notation, primary teeth are in quadrants 5–8. Upper right primary teeth are 51–55 (51=central incisor, 55=second molar).' },
+              { id: 'dt-post2', question: 'Primary teeth have proportionally larger pulp chambers because:', options: ['The pulp is more active', 'Enamel and dentin are thinner', 'They have more blood supply', 'They develop faster'], correctIndex: 1, explanation: 'Primary teeth have thinner enamel (1–2 mm) and dentin, so the pulp chamber occupies a proportionally larger space, increasing the risk of pulp exposure with caries.' },
+              { id: 'dt-post3', question: 'Premature loss of primary molars most commonly results in:', options: ['Earlier eruption of permanent teeth', 'Space loss and crowding', 'Better eruption pathway', 'No significant effect'], correctIndex: 1, explanation: 'Primary molars serve as space maintainers. Their premature loss leads to space loss, drifting of adjacent teeth, and crowding/impaction of permanent successors.' },
+              { id: 'dt-post4', question: 'The primary second molar is important because:', options: ['It is the largest primary tooth', 'It guides eruption of the permanent first molar', 'It has no permanent successor', 'It erupts last'], correctIndex: 1, explanation: 'The primary second molar acts as a guide plane for the eruption of the permanent first molar, which erupts distal to it.' },
+              { id: 'dt-post5', question: 'The prominent cervical ridge of primary teeth is significant because:', options: ['It makes them easier to extract', 'It creates a plaque-retentive area and gingival contour challenge', 'It indicates larger pulp', 'It prevents caries at the cervix'], correctIndex: 1, explanation: 'The prominent cervical ridge on primary teeth (especially buccal surfaces of first molars) creates a plaque-retentive area and can make instrumentation during restorative procedures more challenging.' },
+            ],
+            flashcards: [
+              { front: 'Number of primary teeth', back: '20 (8 incisors, 4 canines, 8 molars — no premolars)' },
+              { front: 'First primary tooth to erupt', back: 'Lower central incisor (~6–10 months)' },
+              { front: 'FDI primary quadrant codes', back: '5=upper right, 6=upper left, 7=lower left, 8=lower right (e.g., 11 → 51)' },
+              { front: 'Key primary tooth difference: enamel', back: 'Thinner (1–2 mm vs 2–3 mm in permanent)' },
+              { front: 'Why primary molar roots diverge', back: 'To accommodate the developing permanent premolar bud beneath' },
+              { front: 'Effect of premature primary tooth loss', back: 'Space loss, crowding, impaction of permanent successors' },
+            ],
+          },
+        ]
       }
     ]
   },
@@ -951,6 +1104,345 @@ Each division can be a <strong>subdivision</strong> if the malocclusion affects 
               { front: 'Epithelial layers (deepest to surface)', back: 'Basale → Spinosum → Granulosum → Corneum' },
               { front: 'Orthokeratinized vs parakeratinized', back: 'Ortho = no nuclei in corneum; Para = pyknotic nuclei retained (gingiva; OKC)' },
               { front: 'OKC epithelial lining', back: 'Thin, regular parakeratinized stratified squamous epithelium (key diagnostic feature)' },
+            ],
+          },
+        ]
+      },
+      {
+        id: 'dh-u2',
+        title: 'Dentin, Pulp & Supporting Tissues',
+        topics: [
+          {
+            slug: 'dentin-types',
+            title: 'Types of Dentin',
+            shortDescription: 'Primary, secondary, tertiary dentin and their formation, structure, and significance.',
+            difficulty: 'medium',
+            estimatedMinutes: 25,
+            yearTag: 'BDS2',
+            highYield: true,
+            learningObjectives: [
+              'Distinguish primary, secondary, and tertiary (reparative) dentin',
+              'Describe reactionary vs reparative dentin',
+              'Explain the significance of dead tracts and sclerotic dentin',
+              'Understand the role of odontoblasts in dentin formation',
+            ],
+            notes: `<h2>Types of Dentin</h2>
+<h3>Primary Dentin</h3>
+<p>Formed during <strong>tooth development</strong> before root completion. Constitutes the bulk of the dentinal mass. Contains regularly spaced dentinal tubules running from the DEJ to the pulp. Outer mantle dentin (first 20 μm) is coarser and contains type I collagen bundles running perpendicular to the tubules (von Korff fibers). Circumpulpal dentin is the main mass, formed regularly.</p>
+<h3>Secondary Dentin</h3>
+<p>Formed after root completion, throughout the life of the tooth. Deposited by odontoblasts at a <strong>slower, continuous rate</strong>. The tubules are slightly irregular and show a slight change in direction at the primary-secondary dentin junction. Reduces pulp chamber size with age — the "pulp recession" seen radiographically.</p>
+<h3>Tertiary (Irregular Secondary / Reparative) Dentin</h3>
+<p>Formed in <strong>response to stimulation</strong> (caries, attrition, operative procedures). Two types:<br/>
+<strong>Reactionary dentin</strong>: Formed by pre-existing odontoblasts; well-organized; deposited opposite to the stimulus.<br/>
+<strong>Reparative dentin</strong>: Formed by newly differentiated odontoblast-like cells; less organized; often atubular or tubule-poor. Acts as a protective barrier against further pulp insult.</p>
+<h3>Dead Tracts</h3>
+<p>Areas where odontoblast processes die, leaving empty tubules. Appear black in transmitted light and white in ground sections. Common in areas of rapid dentinal caries or attrition.</p>
+<h3>Sclerotic (Transparent) Dentin</h3>
+<p>Tubules become obliterated by mineral deposits (hydroxyapatite) — the peritubular dentin expands. Seen in slowly progressing caries and aging. Appears transparent in ground sections. Provides some resistance to caries progression.</p>`,
+            keyPoints: [
+              'Primary dentin: formed before root completion; regular tubules',
+              'Secondary dentin: formed after root completion; reduces pulp size lifelong',
+              'Tertiary dentin: formed in response to stimuli (caries, trauma)',
+              'Reactionary = existing odontoblasts; Reparative = new odontoblast-like cells',
+              'Sclerotic dentin: obliterated tubules; seen in slow caries and aging',
+              'Dead tracts: empty tubules from dead odontoblastic processes',
+            ],
+            mnemonics: [
+              '"P-S-T" = Primary (before root), Secondary (slow continuous), Tertiary (triggered)',
+              '"RR Train" = Reactionary (Regular) vs Reparative (Ragged) tertiary dentin',
+            ],
+            clinicalRelevance: 'Understanding tertiary dentin is critical for indirect pulp capping and deep caries management. Sclerotic dentin at the base of slowly progressing lesions is relatively resistant and can often be left in place (stepwise excavation principle). Reparative dentin bridges protect the pulp after pulpotomy.',
+            vivaQuestions: [
+              { q: 'What is the difference between reactionary and reparative tertiary dentin?', a: 'Reactionary dentin is formed by surviving pre-existing odontoblasts opposite the stimulus — it is well-organized. Reparative dentin is formed by newly differentiated odontoblast-like cells (from dental papilla stem cells) after odontoblast death — it is poorly organized and often atubular.' },
+              { q: 'What are dead tracts and what causes them?', a: 'Dead tracts are areas of dentin where the odontoblastic processes have died, leaving empty tubules. They appear black in transmitted light and white in ground sections. They occur in rapidly progressing caries, attrition, or trauma where odontoblasts are killed.' },
+            ],
+            relatedTopics: ['Dentine Structure', 'Pulp-Dentin Complex', 'Dental Caries Pathology'],
+            preTestQuestions: [
+              { id: 'dty-pre1', question: 'Secondary dentin is formed:', options: ['During crown development only', 'Before root completion', 'After root completion, continuously throughout life', 'Only in response to caries'], correctIndex: 2, explanation: 'Secondary dentin is formed by odontoblasts continuously throughout the life of the tooth after root completion, gradually reducing the pulp chamber size.' },
+              { id: 'dty-pre2', question: 'Tertiary (reparative) dentin is formed in response to:', options: ['Normal aging', 'Fluoride exposure', 'Stimulation such as caries or trauma', 'Antibiotic use'], correctIndex: 2, explanation: 'Tertiary dentin is formed by odontoblasts (or new odontoblast-like cells) in response to stimuli such as caries, attrition, erosion, or dental procedures.' },
+              { id: 'dty-pre3', question: 'Sclerotic (transparent) dentin occurs due to:', options: ['Empty dentinal tubules', 'Mineral obliteration of dentinal tubules', 'Excessive odontoblastic death', 'Secondary infection'], correctIndex: 1, explanation: 'Sclerotic dentin forms when peritubular dentin expands and mineral deposits (mostly hydroxyapatite) obliterate the tubular lumina, making the dentin appear transparent in ground sections.' },
+            ],
+            postTestQuestions: [
+              { id: 'dty-post1', question: 'The mantle dentin is characterized by:', options: ['Fine collagen fibers perpendicular to tubules', 'Coarse von Korff fibers perpendicular to tubules', 'Atubular structure', 'High mineral content'], correctIndex: 1, explanation: 'Mantle dentin (outermost ~20 μm of primary dentin at the DEJ) contains coarse collagen bundles (von Korff fibers) oriented perpendicular to the dentinal tubules.' },
+              { id: 'dty-post2', question: 'Dead tracts appear ______ in transmitted light microscopy:', options: ['White', 'Black', 'Yellow', 'Transparent'], correctIndex: 1, explanation: 'Dead tracts appear black in transmitted light because the empty tubules (devoid of odontoblastic processes) do not transmit light well.' },
+              { id: 'dty-post3', question: 'Pulp chamber size decreases with age due to deposition of:', options: ['Primary dentin', 'Secondary dentin', 'Tertiary dentin', 'Sclerotic dentin'], correctIndex: 1, explanation: 'Secondary dentin is deposited continuously by odontoblasts throughout life after root completion. This gradually narrows the pulp chamber and root canals — seen as "pulp recession" on radiographs of older patients.' },
+              { id: 'dty-post4', question: 'Reactionary dentin is formed by:', options: ['Newly differentiated odontoblast-like cells', 'Surviving pre-existing odontoblasts', 'Cementoblasts', 'Ameloblasts'], correctIndex: 1, explanation: 'Reactionary dentin is formed by surviving, pre-existing odontoblasts opposite the site of stimulation. It is better organized than reparative dentin.' },
+              { id: 'dty-post5', question: 'Stepwise excavation in deep caries leaves behind sclerotic dentin because:', options: ['It is infected', 'It is relatively resistant to caries and less likely to expose the pulp', 'It has no clinical significance', 'It promotes pulp death'], correctIndex: 1, explanation: 'Sclerotic dentin at the base of slowly progressing carious lesions has obliterated tubules that are relatively resistant to bacterial penetration. Leaving it in place during stepwise excavation reduces pulp exposure risk.' },
+            ],
+            flashcards: [
+              { front: 'Primary dentin forms', back: 'During tooth development, before root completion' },
+              { front: 'Secondary dentin forms', back: 'After root completion — continuous, lifelong; reduces pulp size' },
+              { front: 'Tertiary dentin forms', back: 'In response to stimuli (caries, trauma, operative procedures)' },
+              { front: 'Reactionary vs Reparative dentin', back: 'Reactionary: existing odontoblasts; Reparative: new odontoblast-like cells (less organized)' },
+              { front: 'Dead tracts in transmitted light', back: 'Black — empty tubules from dead odontoblastic processes' },
+              { front: 'Sclerotic dentin appearance', back: 'Transparent in ground sections — obliterated tubules' },
+            ],
+          },
+          {
+            slug: 'alveolar-bone',
+            title: 'Alveolar Bone & Supporting Structures',
+            shortDescription: 'Structure of alveolar bone, bundle bone, and the cribriform plate.',
+            difficulty: 'medium',
+            estimatedMinutes: 25,
+            yearTag: 'BDS2',
+            highYield: false,
+            learningObjectives: [
+              'Describe the components of the alveolar process',
+              'Distinguish cortical bone, cancellous bone, and bundle bone',
+              'Explain the role of the cribriform plate (lamina dura)',
+              'Understand how alveolar bone responds to occlusal forces',
+            ],
+            notes: `<h2>Alveolar Bone & Supporting Structures</h2>
+<h3>Components of the Alveolar Process</h3>
+<p>The alveolar process consists of:<br/>
+1. <strong>Outer cortical plate</strong>: Dense cortical bone (lamellar); buccal and lingual surfaces.<br/>
+2. <strong>Cancellous (trabecular) bone</strong>: Spongy bone between cortical plates; marrow spaces.<br/>
+3. <strong>Alveolar bone proper (cribriform plate / lamina dura)</strong>: The thin compact bone lining the tooth socket. Perforated by Volkmann's canals (Sharpey's fibers pass through) — hence "cribriform" (sieve-like).</p>
+<h3>Bundle Bone</h3>
+<p><strong>Bundle bone</strong> is a specialized zone of alveolar bone adjacent to the PDL. It contains large bundles of Sharpey's fibers (principal fibers of the PDL) embedded within it. Appears as distinct lamellae on histologic sections. Important in orthodontics — pressure side shows resorption of bundle bone; tension side shows apposition.</p>
+<h3>Lamina Dura</h3>
+<p>Radiographic term for the alveolar bone proper (cribriform plate). Appears as a dense white line on radiographs. <strong>Loss of lamina dura</strong> is an early radiographic sign of periapical pathology, periodontitis, or systemic disease (hyperparathyroidism).</p>
+<h3>Response to Function</h3>
+<p>Alveolar bone follows Wolff's law — it adapts to mechanical loading. Orthodontic tooth movement relies on this: pressure side → osteoclastic resorption; tension side → osteoblastic deposition.</p>`,
+            keyPoints: [
+              'Alveolar process: outer cortical + cancellous bone + cribriform plate (alveolar bone proper)',
+              'Cribriform plate = lamina dura = alveolar bone proper — perforated by Volkmann\'s canals',
+              'Bundle bone: zone adjacent to PDL containing Sharpey\'s fiber insertions',
+              'Lamina dura loss: early radiographic sign of periapical pathology or periodontitis',
+              'Pressure side in orthodontics: resorption; tension side: apposition (Wolff\'s law)',
+            ],
+            mnemonics: [
+              '"COCA Cola": Cortical, pOrizon (cancel), Cribriform, Alveolar bone proper — layers of alveolar process',
+              '"PRT" = Pressure → Resorption; Tension → (new bone)',
+            ],
+            clinicalRelevance: 'Loss of lamina dura on radiographs is an important early diagnostic sign. In diabetes and hyperparathyroidism, generalized loss of lamina dura occurs. Bundle bone resorption on the pressure side of orthodontic tooth movement is the biologic basis for tooth movement. In periodontal disease, horizontal bone loss affects the alveolar crest bilaterally.',
+            vivaQuestions: [
+              { q: 'What is the lamina dura and what causes its loss?', a: 'The lamina dura is the radiographic representation of the alveolar bone proper (cribriform plate) — it appears as a dense white line outlining the tooth socket. Its loss is seen in: periapical pathology, periodontitis, hyperparathyroidism, and Paget\'s disease of bone.' },
+              { q: 'What is bundle bone and where is it found?', a: 'Bundle bone is the zone of alveolar bone adjacent to the periodontal ligament space. It contains large bundles of Sharpey\'s fibers (the embedded ends of PDL principal fibers). It appears as distinct lamellae histologically and is the site of both resorption (pressure side) and apposition (tension side) during orthodontic tooth movement.' },
+            ],
+            relatedTopics: ['Cementum & Periodontal Ligament', 'Periodontal Disease Pathology', 'Orthodontics'],
+            preTestQuestions: [
+              { id: 'ab-pre1', question: 'The lamina dura on radiographs represents:', options: ['Cancellous bone', 'Alveolar bone proper (cribriform plate)', 'Cementum layer', 'PDL space'], correctIndex: 1, explanation: 'The lamina dura is the radiodense line around the tooth root that represents the alveolar bone proper (cribriform plate), which is the inner compact bone lining the tooth socket.' },
+              { id: 'ab-pre2', question: 'Sharpey\'s fibers are embedded in:', options: ['Cancellous bone only', 'Bundle bone (alveolar bone proper)', 'Cortical plate', 'Marrow spaces'], correctIndex: 1, explanation: 'Sharpey\'s fibers (the embedded ends of PDL principal fibers) are anchored within the bundle bone — the zone of alveolar bone adjacent to the PDL.' },
+              { id: 'ab-pre3', question: 'On the pressure side during orthodontic tooth movement, the alveolar bone undergoes:', options: ['Apposition (new bone formation)', 'Osteoclastic resorption', 'Calcification', 'No change'], correctIndex: 1, explanation: 'On the pressure side during orthodontic tooth movement, compression of the PDL stimulates osteoclastic resorption of the bundle bone, allowing tooth movement.' },
+            ],
+            postTestQuestions: [
+              { id: 'ab-post1', question: 'The cribriform plate is "cribriform" (sieve-like) because:', options: ['It contains marrow spaces', 'It is perforated by Volkmann\'s canals for blood vessels and Sharpey\'s fibers', 'It has a wavy surface', 'It is thin like a sieve'], correctIndex: 1, explanation: 'The cribriform plate is named for its numerous small perforations (Volkmann\'s canals) through which blood vessels pass and Sharpey\'s fibers are anchored — making it resemble a sieve.' },
+              { id: 'ab-post2', question: 'Generalized loss of lamina dura throughout the jaws is characteristic of:', options: ['Dental caries', 'Hyperparathyroidism', 'Ameloblastoma', 'Osteoporosis localized to jaws'], correctIndex: 1, explanation: 'Generalized loss of lamina dura is a classic radiographic feature of hyperparathyroidism (due to elevated PTH increasing osteoclastic bone resorption throughout the skeleton, including the jaws).' },
+              { id: 'ab-post3', question: 'Alveolar bone differs from basal bone in that:', options: ['It is more mineralized', 'It is tooth-dependent and resorbs after tooth loss', 'It contains no marrow spaces', 'It has thicker cortical plates'], correctIndex: 1, explanation: 'Alveolar bone is tooth-dependent — it develops with tooth eruption and resorbs after tooth extraction. Basal bone (the base of the jaws) remains after tooth loss.' },
+              { id: 'ab-post4', question: 'In periodontitis, the typical radiographic bone loss pattern is:', options: ['Vertical bone loss only', 'Horizontal bone loss of the alveolar crest bilaterally', 'Loss of basal bone', 'Increased radiodensity of bone'], correctIndex: 1, explanation: 'Chronic periodontitis typically shows horizontal bone loss of the alveolar crest bilaterally (affecting the interproximal crest equally on both sides of the tooth).' },
+              { id: 'ab-post5', question: 'Bundle bone on the tension side of orthodontic movement undergoes:', options: ['Resorption', 'Apposition (new bone formation)', 'Necrosis', 'Calcification'], correctIndex: 1, explanation: 'On the tension side during orthodontic tooth movement, stretching of the PDL fibers stimulates osteoblastic new bone apposition in the bundle bone — this is the biologic basis for tooth movement and post-treatment bone remodeling.' },
+            ],
+            flashcards: [
+              { front: 'Lamina dura radiographically represents', back: 'Alveolar bone proper (cribriform plate) — white dense line around tooth root' },
+              { front: 'Bundle bone contains', back: "Sharpey's fibers (embedded ends of PDL fibers)" },
+              { front: 'Pressure side in orthodontics', back: 'Osteoclastic resorption of bundle bone' },
+              { front: 'Tension side in orthodontics', back: 'Osteoblastic apposition of new bone' },
+              { front: 'Generalized lamina dura loss', back: 'Hyperparathyroidism (also seen in periodontitis locally, Paget\'s disease)' },
+              { front: 'Alveolar bone is tooth-dependent?', back: 'Yes — forms with eruption and resorbs after extraction' },
+            ],
+          },
+          {
+            slug: 'gingival-histology',
+            title: 'Gingival Histology',
+            shortDescription: 'Histology of free gingiva, attached gingiva, junctional epithelium, and sulcular epithelium.',
+            difficulty: 'medium',
+            estimatedMinutes: 25,
+            yearTag: 'BDS2',
+            highYield: true,
+            learningObjectives: [
+              'Describe the different zones of gingival epithelium',
+              'Explain the junctional epithelium and its significance',
+              'Describe the gingival fiber apparatus',
+              'Understand the histological basis of the gingival sulcus',
+            ],
+            notes: `<h2>Gingival Histology</h2>
+<h3>Zones of Gingival Epithelium</h3>
+<p>The gingiva is covered by three distinct epithelial zones:<br/>
+1. <strong>Oral gingival epithelium</strong>: Covers the outer (facial/buccal) surface of the gingiva. Parakeratinized (or orthokeratinized) stratified squamous epithelium. Contains rete pegs.</p>
+<p>2. <strong>Sulcular (crevicular) epithelium</strong>: Lines the lateral wall of the gingival sulcus. Non-keratinized, thin, lacks rete pegs. Permeable — allows bidirectional passage of fluids and cells. Site of gingival crevicular fluid (GCF) exudation.</p>
+<p>3. <strong>Junctional Epithelium (JE)</strong>: Attaches the gingiva to the tooth surface (enamel, cementum, or dentin). Non-keratinized; 2–3 cells thick at the apical end, 15–30 cells at the coronal end. Attached to the tooth by an internal basal lamina and hemidesmosomes. Has a rapid turnover (~4–6 days). Provides the epithelial attachment (EA). The most permeable epithelium in the gingiva.</p>
+<h3>Gingival Sulcus</h3>
+<p>The space between the free gingiva and tooth surface. Normal depth: <strong>0–3 mm</strong>. Lined by sulcular epithelium (lateral wall) and JE (floor). Contains gingival crevicular fluid (GCF) with IgG, IgA, complement, leukocytes.</p>
+<h3>Gingival Fibers</h3>
+<p>The lamina propria contains the gingival fiber apparatus (not PDL fibers) — groups include: dentogingival, alveologingival, circular, transseptal (most important for interdental attachment) fibers.</p>`,
+            keyPoints: [
+              'Three epithelial zones: oral gingival (keratinized), sulcular (non-keratinized), junctional (non-keratinized, most permeable)',
+              'Normal gingival sulcus depth: 0–3 mm',
+              'JE attaches to tooth via hemidesmosomes and internal basal lamina',
+              'JE turnover is rapid (~4–6 days) — facilitates immune surveillance',
+              'GCF (gingival crevicular fluid) flows from sulcular epithelium',
+              'Transseptal fibers pass over the interdental alveolar crest between teeth',
+            ],
+            mnemonics: [
+              '"JSO" = Junctional (most permeable), Sulcular (non-keratinized), Oral gingival (keratinized)',
+              '"JE CAT" = JE has Internal basal lamina, rapid turnover (4-6 days), Attached to tooth by hemidesmosomes, Thin',
+            ],
+            clinicalRelevance: 'In gingivitis, the JE is the first site of inflammatory cell infiltration. In periodontitis, JE proliferates apically along the root as a pocket epithelium. Probing depth exceeding 3 mm suggests pathological pocket formation. GCF increases in inflammation — a diagnostic indicator.',
+            vivaQuestions: [
+              { q: 'What is the junctional epithelium and how is it attached to the tooth?', a: 'The junctional epithelium (JE) is a non-keratinized epithelium that attaches the gingiva to the tooth surface. It is attached to enamel, cementum, or dentin via an internal basal lamina and hemidesmosomes. It is 2–3 cells thick at its apical end and has a rapid turnover of 4–6 days. It is the most permeable of the three gingival epithelial types.' },
+              { q: 'What is the normal gingival sulcus depth and what lines it?', a: 'Normal gingival sulcus depth is 0–3 mm. The lateral wall is lined by non-keratinized sulcular (crevicular) epithelium; the floor/apical limit is formed by the junctional epithelium. The sulcus contains gingival crevicular fluid (GCF).' },
+            ],
+            relatedTopics: ['Oral Mucosa Histology', 'Periodontal Disease', 'Cementum & PDL'],
+            preTestQuestions: [
+              { id: 'gh-pre1', question: 'The normal gingival sulcus depth is:', options: ['0–1 mm', '0–3 mm', '3–5 mm', '5–7 mm'], correctIndex: 1, explanation: 'A normal, healthy gingival sulcus depth is 0–3 mm. Depths exceeding 3 mm with attachment loss are considered periodontal pockets.' },
+              { id: 'gh-pre2', question: 'The junctional epithelium is attached to the tooth by:', options: ['Sharpey\'s fibers', 'Hemidesmosomes and internal basal lamina', 'Desmosomes', 'Tight junctions'], correctIndex: 1, explanation: 'The junctional epithelium (JE) attaches to the tooth surface (enamel, cementum, or dentin) via hemidesmosomes and an internal basal lamina — the epithelial attachment apparatus.' },
+              { id: 'gh-pre3', question: 'Which gingival epithelium is most permeable?', options: ['Oral gingival epithelium', 'Sulcular epithelium', 'Junctional epithelium', 'All are equally permeable'], correctIndex: 2, explanation: 'The junctional epithelium is the most permeable of the three gingival epithelial types — it allows bidirectional passage of fluids, leukocytes, and macromolecules between the sulcus and the lamina propria.' },
+            ],
+            postTestQuestions: [
+              { id: 'gh-post1', question: 'Gingival crevicular fluid (GCF) increases in:', options: ['Healthy gingiva', 'Gingivitis and periodontitis', 'Post-extraction sites', 'Edentulous ridges'], correctIndex: 1, explanation: 'GCF increases significantly in gingivitis and periodontitis due to increased vascular permeability from inflammation. GCF volume and composition (inflammatory mediators, enzymes) are used as diagnostic indicators of periodontal disease activity.' },
+              { id: 'gh-post2', question: 'In periodontitis, the junctional epithelium:', options: ['Becomes keratinized', 'Proliferates apically as pocket epithelium', 'Thickens and becomes protective', 'Disappears completely'], correctIndex: 1, explanation: 'In periodontitis, the junctional epithelium proliferates apically along the root surface, converting into pocket epithelium — which is ulcerated, thicker, and lacks the hemidesmosomal attachment of true JE.' },
+              { id: 'gh-post3', question: 'Transseptal fibers of the gingival fiber apparatus:', options: ['Run within the free gingiva', 'Pass over the interdental alveolar crest between teeth', 'Connect gingiva to alveolar bone', 'Run circular around the tooth cervix'], correctIndex: 1, explanation: 'Transseptal fibers run horizontally from cementum of one tooth, over the interdental alveolar crest, to the cementum of the adjacent tooth. They are the most important fibers for maintaining interdental attachment and are often preserved even in periodontitis.' },
+              { id: 'gh-post4', question: 'Oral gingival epithelium is characterized by:', options: ['Non-keratinization and high permeability', 'Keratinization with rete pegs', 'Simple columnar cells', 'Pseudostratified epithelium'], correctIndex: 1, explanation: 'Oral gingival epithelium is parakeratinized (or orthokeratinized) stratified squamous epithelium with rete pegs — it forms the outer surface of the attached and free gingiva.' },
+              { id: 'gh-post5', question: 'The sulcular epithelium lacks:', options: ['Stratification', 'Rete pegs and keratinization', 'Nuclei', 'Desmosomes'], correctIndex: 1, explanation: 'Sulcular (crevicular) epithelium is non-keratinized and lacks rete pegs. This makes it highly permeable — it allows GCF and inflammatory cells to pass through bidirectionally.' },
+            ],
+            flashcards: [
+              { front: 'Three gingival epithelial zones', back: 'Oral gingival (keratinized) → Sulcular (non-keratinized) → Junctional (non-keratinized, most permeable)' },
+              { front: 'Normal sulcus depth', back: '0–3 mm' },
+              { front: 'JE attachment to tooth', back: 'Hemidesmosomes + internal basal lamina' },
+              { front: 'JE turnover rate', back: '4–6 days (rapid — immune surveillance)' },
+              { front: 'GCF increases in', back: 'Gingivitis and periodontitis (diagnostic indicator)' },
+              { front: 'Transseptal fibers', back: 'Pass over interdental crest between adjacent teeth — preserve interdental attachment' },
+            ],
+          },
+          {
+            slug: 'enamel-proteins',
+            title: 'Enamel Matrix Proteins & Amelogenesis',
+            shortDescription: 'Amelogenins, enamelins, ameloblastins, and the process of enamel formation.',
+            difficulty: 'hard',
+            estimatedMinutes: 30,
+            yearTag: 'BDS2',
+            highYield: false,
+            learningObjectives: [
+              'List the key enamel matrix proteins and their roles',
+              'Describe the stages of amelogenesis (secretory and maturation)',
+              'Explain how enamel differs from other mineralized tissues',
+              'Understand the significance of enamel protein mutations in disease',
+            ],
+            notes: `<h2>Enamel Matrix Proteins & Amelogenesis</h2>
+<h3>Unique Nature of Enamel</h3>
+<p>Enamel is the hardest mineralized tissue in the body (~96% mineral by weight). Unlike dentin and bone, enamel is <strong>acellular, avascular, and has no nerves</strong>. It cannot be repaired by cellular mechanisms after formation — only surface remineralization is possible. The forming cells (ameloblasts) are lost after eruption.</p>
+<h3>Enamel Matrix Proteins</h3>
+<p>During secretory stage, ameloblasts secrete a protein-rich matrix:<br/>
+1. <strong>Amelogenins</strong> (~90%): Hydrophobic proteins that control crystal growth and crystal spacing. Mutations cause amelogenesis imperfecta (X-linked).<br/>
+2. <strong>Enamelins</strong> (~2%): Located at the crystal surface; involved in initiation and elongation of crystals.<br/>
+3. <strong>Ameloblastins (Sheathlin)</strong>: Located at the rod sheath; involved in cell adhesion and rod–rod interface formation.<br/>
+4. <strong>Tuftelins</strong>: Located at the DEJ; involved in crystal nucleation.</p>
+<h3>Stages of Amelogenesis</h3>
+<p><strong>Initiation and proliferation</strong>: Inner enamel epithelium differentiates into ameloblasts.<br/>
+<strong>Secretory stage</strong>: Tall ameloblasts secrete enamel matrix proteins via Tomes' process → crystals form and elongate → enamel rods created.<br/>
+<strong>Maturation stage</strong>: Enamel matrix proteins are removed by proteases (MMP-20, kallikrein-4) → mineral replaces protein → enamel reaches final mineral content. Ameloblasts become ruffle-ended then smooth-ended (alternating).<br/>
+<strong>Post-maturation/protective stage</strong>: Reduced enamel epithelium protects enamel until eruption.</p>
+<h3>Tomes' Process</h3>
+<p>The secretory ameloblast has an apical projection (Tomes' process) responsible for creating the interrod enamel region. The head of Tomes' process creates the rod core; the adjacent aspect creates the interrod.</p>`,
+            keyPoints: [
+              'Enamel is 96% mineral (highest in body); acellular, avascular, nerveless',
+              'Amelogenins (~90%) control crystal spacing; mutations → amelogenesis imperfecta (X-linked)',
+              'Enamelins at crystal surface; Ameloblastins at rod sheath; Tuftelins at DEJ',
+              'Secretory stage: Tomes\' process forms enamel rods',
+              'Maturation stage: MMP-20 and kallikrein-4 remove proteins; mineral replaces them',
+              'After eruption, ameloblasts are lost — enamel cannot undergo cellular repair',
+            ],
+            mnemonics: [
+              '"AEAT" = Amelogenin (90%), Enamelin (DEJ-crystal), Ameloblastin (sheath), Tuftelin (DEJ nucleation)',
+              '"Amelogenin mutations → Amelogenesis Imperfecta (AI)" — same first 2 letters',
+            ],
+            clinicalRelevance: 'Amelogenesis imperfecta (AI) results from mutations in amelogenin (AMELX gene, X-linked) and other matrix proteins — presenting as hypoplastic, hypomaturation, or hypocalcified enamel. Fluorosis disrupts ameloblast function during maturation, causing white spots or pitting. Understanding amelogenesis guides tooth whitening protocols and remineralization therapies.',
+            vivaQuestions: [
+              { q: 'What is the most abundant enamel matrix protein and what is its function?', a: 'Amelogenin constitutes ~90% of the enamel matrix proteins. It is a hydrophobic protein that controls crystal spacing and crystal growth during enamel formation. Mutations in the AMELX gene (X chromosome) cause X-linked amelogenesis imperfecta.' },
+              { q: 'What happens during the maturation stage of amelogenesis?', a: 'During maturation, the enamel matrix proteins are enzymatically removed by proteases (MMP-20 and kallikrein-4). The protein is replaced by mineral, and the hydroxyapatite crystals grow larger and fuse. Ameloblasts alternate between ruffle-ended (active transport of calcium and phosphate) and smooth-ended phases. The enamel reaches its final ~96% mineral content.' },
+            ],
+            relatedTopics: ['Enamel Structure & Composition', 'Tooth Development', 'Amelogenesis Imperfecta'],
+            preTestQuestions: [
+              { id: 'ep-pre1', question: 'The most abundant enamel matrix protein is:', options: ['Enamelin', 'Ameloblastin', 'Amelogenin', 'Tuftelin'], correctIndex: 2, explanation: 'Amelogenin constitutes approximately 90% of the total enamel matrix proteins during the secretory stage of amelogenesis.' },
+              { id: 'ep-pre2', question: 'Tomes\' process is a feature of:', options: ['Odontoblasts', 'Ameloblasts during secretory stage', 'Cementoblasts', 'Osteoblasts'], correctIndex: 1, explanation: 'Tomes\' process is the apical secretory process of ameloblasts during the secretory stage of amelogenesis. It is responsible for shaping the enamel rod and interrod enamel.' },
+              { id: 'ep-pre3', question: 'Enamel cannot repair itself after eruption because:', options: ['It lacks calcium', 'Ameloblasts are lost after eruption', 'It is too hard', 'It has no blood supply'], correctIndex: 1, explanation: 'Ameloblasts, the cells that form enamel, are shed from the tooth surface after eruption (they form the reduced enamel epithelium and then are lost). Since enamel is acellular, it cannot undergo cellular repair — only surface remineralization by saliva is possible.' },
+            ],
+            postTestQuestions: [
+              { id: 'ep-post1', question: 'During enamel maturation, proteins are removed by:', options: ['Ameloblasts directly', 'MMP-20 and Kallikrein-4 proteases', 'Acid dissolution', 'Fluoride activity'], correctIndex: 1, explanation: 'During the maturation stage, enamel matrix proteins are enzymatically cleaved and removed by two key proteases: MMP-20 (enamelysin) and kallikrein-4 (KLK4/serine protease).' },
+              { id: 'ep-post2', question: 'Amelogenesis imperfecta (X-linked type) is caused by mutations in:', options: ['Enamelin gene', 'AMELX (amelogenin gene on X chromosome)', 'MMP-20 gene', 'DSPP gene'], correctIndex: 1, explanation: 'X-linked amelogenesis imperfecta is caused by mutations in the AMELX gene on the X chromosome, which encodes amelogenin. Males (hemizygous) are more severely affected than females.' },
+              { id: 'ep-post3', question: 'Fluorosis primarily disrupts enamel formation during:', options: ['Initiation stage', 'Secretory stage only', 'Maturation stage', 'Post-eruption stage'], correctIndex: 2, explanation: 'Fluoride at high doses primarily disrupts the maturation stage of amelogenesis by inhibiting matrix metalloproteinase activity (MMP-20), impairing protein removal and normal mineral replacement — leading to subsurface porosity seen as white spots or pitting.' },
+              { id: 'ep-post4', question: 'Tuftelins are located at:', options: ['Enamel surface', 'Rod sheath region', 'Crystal surface', 'Dento-enamel junction (DEJ)'], correctIndex: 3, explanation: 'Tuftelins are enamel matrix proteins located at the dento-enamel junction (DEJ), where they are thought to be involved in crystal nucleation at the start of enamel formation.' },
+              { id: 'ep-post5', question: 'The reduced enamel epithelium functions to:', options: ['Continue enamel formation after crown completion', 'Protect the enamel surface until eruption', 'Form the junctional epithelium after eruption', 'Both B and C'], correctIndex: 3, explanation: 'The reduced enamel epithelium (REE) protects the mature enamel surface from resorption before eruption. As the tooth erupts, the REE fuses with the oral epithelium and forms the initial junctional epithelium (primary attachment epithelium).' },
+            ],
+            flashcards: [
+              { front: 'Enamel mineral content', back: '~96% (highest of any mineralized tissue)' },
+              { front: 'Most abundant enamel matrix protein', back: 'Amelogenin (~90%)' },
+              { front: 'Amelogenin mutation causes', back: 'Amelogenesis imperfecta (X-linked; AMELX gene)' },
+              { front: 'Maturation stage proteases', back: 'MMP-20 (enamelysin) and Kallikrein-4 (KLK4)' },
+              { front: 'Tomes\' process role', back: 'Secretory ameloblast process that forms enamel rod and interrod' },
+              { front: 'After eruption, enamel repair', back: 'NOT possible by cells (ameloblasts lost); only surface remineralization by saliva' },
+            ],
+          },
+          {
+            slug: 'pulp-morphology',
+            title: 'Dental Pulp Morphology & Anatomy',
+            shortDescription: 'Gross anatomy, zones, and cellular composition of the dental pulp.',
+            difficulty: 'medium',
+            estimatedMinutes: 20,
+            yearTag: 'BDS2',
+            highYield: true,
+            learningObjectives: [
+              'Describe the anatomical components of the pulp cavity',
+              'List the zones of the dental pulp from pulp-dentin border to center',
+              'Describe the cell types present in the dental pulp',
+              'Understand the clinical significance of pulp anatomy in endodontics',
+            ],
+            notes: `<h2>Dental Pulp Morphology & Anatomy</h2>
+<h3>Pulp Cavity Components</h3>
+<p><strong>Pulp chamber</strong>: The portion in the crown. Contains pulp horns — projections into the cusp tips. Number of pulp horns = number of cusps.<br/>
+<strong>Root canals</strong>: Extension of the pulp into the root(s). Converge at the root apex.<br/>
+<strong>Apical foramen</strong>: Main opening at root tip. Average diameter: <strong>0.3–0.4 mm</strong>. <em>Accessory canals</em> (lateral canals): Branch off the main canal, especially in the apical third and furcation area.</p>
+<h3>Zones of the Dental Pulp (from periphery to center)</h3>
+<p>1. <strong>Odontoblastic layer</strong>: Outermost; tall columnar odontoblasts whose processes extend into dentinal tubules. Primary and secondary dentin-forming cells.<br/>
+2. <strong>Cell-free zone (Zone of Weil)</strong>: Narrow zone devoid of cell bodies; rich in capillaries and unmyelinated nerves.<br/>
+3. <strong>Cell-rich zone</strong>: Contains fibroblasts, undifferentiated mesenchymal cells, and defense cells (macrophages).<br/>
+4. <strong>Pulp core</strong>: Central zone; contains large blood vessels, nerve trunks, fibroblasts, lymphocytes.</p>
+<h3>Cell Types in the Pulp</h3>
+<p><strong>Odontoblasts</strong>: Post-mitotic, highly differentiated; primary dentin-forming cells.<br/>
+<strong>Fibroblasts</strong>: Most numerous cells; produce collagen (type I and III).<br/>
+<strong>Undifferentiated mesenchymal cells</strong>: Stem cells; replace odontoblasts if destroyed.<br/>
+<strong>Macrophages, lymphocytes, dendritic cells</strong>: Immune surveillance.<br/>
+<strong>Mast cells</strong>: Important in inflammatory reactions.</p>
+<h3>Innervation</h3>
+<p>The pulp is richly innervated by A-delta (sharp, well-localized pain — dentinal hypersensitivity) and C-fibers (dull, aching, poorly localized pain — pulpitis). The A-delta fibers end in the cell-free zone / odontoblastic layer. All pulpal pain is conducted via the trigeminal nerve.</p>`,
+            keyPoints: [
+              'Pulp cavity: pulp chamber (crown) + root canal + apical foramen + accessory canals',
+              'Pulp zones (outer to inner): Odontoblastic → Cell-free (Weil) → Cell-rich → Pulp core',
+              'Odontoblasts are post-mitotic; if destroyed, replaced by undifferentiated mesenchymal cells',
+              'Fibroblasts are the most numerous cells of the dental pulp',
+              'A-delta fibers: sharp, localized pain (dentinal); C-fibers: dull, aching pain (pulpitis)',
+              'All pulpal pain conducted via the trigeminal nerve (V)',
+            ],
+            mnemonics: [
+              '"OCCP" = Odontoblastic, Cell-free (Weil), Cell-rich, Pulp core — zones from periphery to center',
+              '"AC/DC" = A-delta (sharp, Cold response) / C-fibers (Dull aChe)',
+            ],
+            clinicalRelevance: 'Understanding pulp zone anatomy guides indirect and direct pulp capping procedures. The cell-free zone is where LA is most effective for pulpal anesthesia. Pulp horns project high into cusps — deep cavities risk exposure. Accessory canals in the furcation region explain why periodontal disease can cause pulp problems (endo-perio lesions). Root canal treatment (RCT) aims to remove all pulp tissue.',
+            vivaQuestions: [
+              { q: 'What are the zones of the dental pulp from periphery to center?', a: 'From the periphery (outer) to the center: 1) Odontoblastic layer — tall columnar cells whose processes form dentinal tubules; 2) Cell-free zone (Zone of Weil) — narrow acellular zone rich in capillaries and nerve plexus; 3) Cell-rich zone — contains fibroblasts and undifferentiated cells; 4) Pulp core — central zone with large vessels and nerve trunks.' },
+              { q: 'What is the clinical significance of A-delta vs C-fibers in the pulp?', a: 'A-delta fibers are myelinated, found in the pulp-dentin border (cell-free zone), and mediate sharp, well-localized pain in response to thermal stimuli (cold) and dentinal stimulation — clinically, a sharp response that disappears indicates vitality. C-fibers are unmyelinated, in the pulp core, and mediate dull, aching, poorly localized pain — characteristic of irreversible pulpitis.' },
+            ],
+            relatedTopics: ['Pulp-Dentin Complex', 'Types of Dentin', 'Pulpitis & Periapical Lesions'],
+            preTestQuestions: [
+              { id: 'pm-pre1', question: 'The most numerous cell type in the dental pulp is:', options: ['Odontoblast', 'Macrophage', 'Fibroblast', 'Mast cell'], correctIndex: 2, explanation: 'Fibroblasts are the most numerous cells in the dental pulp. They produce type I and III collagen (the main structural proteins of the pulp stroma).' },
+              { id: 'pm-pre2', question: 'A-delta fibers in the pulp are responsible for:', options: ['Dull, aching pain', 'Sharp, well-localized pain', 'Pressure sensation', 'Proprioception'], correctIndex: 1, explanation: 'A-delta (Aδ) fibers are myelinated fibers located at the pulp-dentin boundary. They mediate sharp, well-localized pain in response to cold or dentinal stimulation — the classic "sharp, fleeting" response in early caries/dentinal hypersensitivity.' },
+              { id: 'pm-pre3', question: 'The zone of Weil (cell-free zone) in the pulp is located:', options: ['Between odontoblastic layer and cell-rich zone', 'In the center of the pulp', 'Immediately below the cementum', 'Outside the odontoblastic layer'], correctIndex: 0, explanation: 'The zone of Weil (cell-free zone) is the narrow acellular zone located between the odontoblastic layer (periphery) and the cell-rich zone. Despite its name, it contains numerous capillaries and unmyelinated nerve fibers.' },
+            ],
+            postTestQuestions: [
+              { id: 'pm-post1', question: 'If odontoblasts are destroyed by caries or trauma, they are replaced by:', options: ['Fibroblasts that redifferentiate', 'Undifferentiated mesenchymal cells', 'Macrophages', 'Cementoblasts'], correctIndex: 1, explanation: 'Odontoblasts are terminally differentiated, post-mitotic cells. If they are destroyed, they can be replaced by undifferentiated mesenchymal cells (stem cells of the pulp) that differentiate into odontoblast-like cells to form reparative dentin.' },
+              { id: 'pm-post2', question: 'Accessory (lateral) canals are most commonly found in:', options: ['Middle third of the root', 'Cervical third of the root', 'Apical third and furcation area', 'Crown portion only'], correctIndex: 2, explanation: 'Accessory canals occur most commonly in the apical third of the root and in the furcation area. They can be conduits for endo-perio communication (e.g., periodontal disease causing pulp necrosis or vice versa).' },
+              { id: 'pm-post3', question: 'Pulp horns are clinically significant because:', options: ['They contain accessory canals', 'They project into cusps — deep cavities risk pulp exposure', 'They are the site of C-fiber terminals', 'They resist caries best'], correctIndex: 1, explanation: 'Pulp horns are extensions of the pulp chamber into the cusps. In young teeth, the pulp horns are large and project high into the cusps. Deep cavity preparations — especially beneath cusps — risk mechanical pulp exposure if pulp horn anatomy is not considered.' },
+              { id: 'pm-post4', question: 'Dull, aching, poorly localized pulpal pain is carried by:', options: ['A-delta fibers', 'A-beta fibers', 'C-fibers', 'A-gamma fibers'], correctIndex: 2, explanation: 'C-fibers are unmyelinated fibers located centrally in the pulp. They mediate dull, aching, burning, poorly localized pain — characteristic of inflammation/irreversible pulpitis. C-fiber pain is often difficult to localize to a specific tooth.' },
+              { id: 'pm-post5', question: 'The apical foramen average diameter is:', options: ['0.1–0.2 mm', '0.3–0.4 mm', '0.6–0.8 mm', '1.0–1.2 mm'], correctIndex: 1, explanation: 'The apical foramen has an average diameter of 0.3–0.4 mm. This is clinically important for root canal treatment — the master apical file size and working length determination.' },
+            ],
+            flashcards: [
+              { front: 'Pulp zones (outer to inner)', back: 'Odontoblastic → Cell-free (Weil) → Cell-rich → Pulp core' },
+              { front: 'Most numerous pulp cell', back: 'Fibroblast' },
+              { front: 'A-delta fibers mediate', back: 'Sharp, well-localized pain (cold/dentinal stimulation)' },
+              { front: 'C-fibers mediate', back: 'Dull, aching, poorly localized pain (irreversible pulpitis)' },
+              { front: 'Apical foramen diameter', back: '0.3–0.4 mm' },
+              { front: 'If odontoblasts die, replaced by', back: 'Undifferentiated mesenchymal cells → odontoblast-like cells → reparative dentin' },
             ],
           },
         ]
@@ -1417,6 +1909,315 @@ Each division can be a <strong>subdivision</strong> if the malocclusion affects 
               { front: 'OKC recurrence rate', back: '25–60% — highest of all odontogenic cysts' },
               { front: 'Gorlin-Goltz syndrome', back: 'Multiple OKCs + multiple BCCs + calcified falx cerebri; PTCH1 mutation' },
               { front: 'Rushton bodies — found in', back: 'Radicular (periapical) cyst lining (~5% of cases)' },
+            ],
+          },
+        ]
+      },
+      {
+        id: 'op-u2',
+        title: 'Reactive & Mucosal Pathology',
+        topics: [
+          {
+            slug: 'reactive-lesions',
+            title: 'Reactive Lesions of the Oral Cavity',
+            shortDescription: 'Pyogenic granuloma, peripheral giant cell granuloma, epulis fissuratum, and fibroma.',
+            difficulty: 'medium',
+            estimatedMinutes: 30,
+            yearTag: 'BDS3',
+            highYield: true,
+            learningObjectives: [
+              'Define and classify reactive lesions of the oral cavity',
+              'Describe the histology of pyogenic granuloma and peripheral giant cell granuloma',
+              'Distinguish fibrous epulis from epulis fissuratum',
+              'Identify the clinical features of each reactive lesion',
+            ],
+            notes: `<h2>Reactive Lesions of the Oral Cavity</h2>
+<p>Reactive lesions develop in response to local irritation, trauma, or chronic inflammation. They are not true neoplasms — they regress or resolve when the causative factor is removed.</p>
+<h3>Pyogenic Granuloma</h3>
+<p><strong>Definition</strong>: A reactive inflammatory hyperplasia (not a true granuloma; no pus). Name is a misnomer.<br/>
+<strong>Histology</strong>: Lobular proliferation of immature granulation tissue with numerous endothelial-lined vascular channels, acute and chronic inflammatory cells, fibrin surface. Lobular capillary hemangioma pattern.<br/>
+<strong>Clinical</strong>: Bright red/bleeding soft mass on the gingiva (most common), lips, or tongue. Pedunculated or sessile. Hormonal influence — common in pregnancy ("pregnancy epulis" / "pregnancy tumor"). Bleeds easily on touch.<br/>
+<strong>Treatment</strong>: Surgical excision + remove irritant. Recurs in ~16% if irritant persists. In pregnancy: defer until postpartum if possible.</p>
+<h3>Peripheral Giant Cell Granuloma (PGCG)</h3>
+<p><strong>Definition</strong>: Reactive lesion containing multinucleated giant cells (osteoclast-like). Occurs only on gingiva and alveolar ridge (extraosseous).<br/>
+<strong>Histology</strong>: Numerous multinucleated giant cells in a cellular vascular stroma; areas of hemorrhage; hemosiderin deposits; often shows "cupping resorption" of underlying alveolar bone.<br/>
+<strong>Clinical</strong>: Dark red/purple (more vascular than pyogenic granuloma). Tends to be more firm. Rarely bleeds as easily. Occurs anterior to the molars. More common in females.<br/>
+<strong>Treatment</strong>: Excision to underlying bone; curettage of alveolar bone if erosion occurs.</p>
+<h3>Peripheral Ossifying Fibroma (POF)</h3>
+<p>Gingival reactive lesion with calcification/bone formation within a fibrous stroma. Not a fibrous dysplasia. Exclusively on gingiva. Recurrence rate: ~20%.</p>
+<h3>Fibrous Epulis (Focal Fibrous Hyperplasia)</h3>
+<p>Most common reactive gingival lesion. Firm, pink, sessile mass of dense fibrous tissue. Due to chronic irritation (calculus, rough restoration). Histology: dense fibrous connective tissue with sparse chronic inflammation.</p>
+<h3>Epulis Fissuratum (Denture Epulis)</h3>
+<p>Caused by ill-fitting denture flanges. Folds of hyperplastic fibrous tissue at denture border. Histology: dense fibrous tissue with surface pseudoepitheliomatous hyperplasia and clefts corresponding to denture flange. Treatment: adjust denture first, then excise tissue.</p>`,
+            keyPoints: [
+              'Pyogenic granuloma: reactive, bleeds easily, common in pregnancy, lobular capillary hemangioma histology',
+              'PGCG: multinucleated giant cells, dark red/purple, only on gingiva/alveolar ridge, causes cup-shaped bone resorption',
+              'Peripheral ossifying fibroma: calcified foci in stroma; exclusively gingival; 20% recurrence',
+              'Fibrous epulis: most common reactive gingival lesion; firm, pink, sessile; dense fibrous tissue',
+              'Epulis fissuratum: caused by ill-fitting denture; folds of fibrous tissue; treat denture first',
+            ],
+            mnemonics: [
+              '"PGP": Pyogenic Granuloma in Pregnancy (hormonal trigger)',
+              '"Giant Cell = Giant Purple lesion" — PGCG is darker, firmer, can erode bone',
+            ],
+            clinicalRelevance: 'Reactive lesions are the most common soft-tissue tumors excised in dental clinics. All should be submitted for histopathology. Pyogenic granuloma in pregnancy usually regresses postpartum. PGCG may erode the underlying alveolar bone (visible as "cupping" on radiographs). Epulis fissuratum can mask early oral cancer if neglected — always submit for biopsy.',
+            vivaQuestions: [
+              { q: 'What is a pyogenic granuloma and why is the name a misnomer?', a: 'Pyogenic granuloma is a reactive inflammatory hyperplasia of the oral mucosa, usually the gingiva, showing lobular capillary hemangioma histology. The name is a misnomer because: (1) it does not produce pus (not pyogenic), and (2) it is not a true granuloma (no granulomatous inflammation/epithelioid macrophages). It is caused by local irritation and is common during pregnancy (hormonal influence).' },
+              { q: 'What distinguishes PGCG from pyogenic granuloma clinically and histologically?', a: 'Clinically: PGCG is darker red/purple (vs bright red), firmer, occurs only on gingiva/alveolar ridge (never elsewhere in mucosa), and may cause cup-shaped resorption of underlying alveolar bone on radiograph. Histologically: PGCG shows numerous osteoclast-like multinucleated giant cells in a vascular stroma with hemosiderin deposits — whereas pyogenic granuloma shows a lobular proliferation of capillaries with inflammatory cells.' },
+            ],
+            relatedTopics: ['Periodontal Disease', 'Oral Cancer & OSCC', 'Bone Pathology'],
+            preTestQuestions: [
+              { id: 'rl-pre1', question: 'The most common reactive gingival lesion is:', options: ['Pyogenic granuloma', 'Peripheral giant cell granuloma', 'Fibrous epulis (focal fibrous hyperplasia)', 'Peripheral ossifying fibroma'], correctIndex: 2, explanation: 'Fibrous epulis (focal fibrous hyperplasia) is the most common reactive lesion found on the gingiva. It presents as a firm, pink, sessile mass due to chronic irritation.' },
+              { id: 'rl-pre2', question: 'Pyogenic granuloma is particularly common during:', options: ['Childhood', 'Puberty in males', 'Pregnancy', 'Menopause'], correctIndex: 2, explanation: 'Pyogenic granuloma occurs with increased frequency and size during pregnancy due to hormonal (estrogen/progesterone) effects on vascular proliferation and inflammatory response — hence called "pregnancy epulis" or "pregnancy tumor."' },
+              { id: 'rl-pre3', question: 'Peripheral giant cell granuloma (PGCG) is characterized histologically by:', options: ['Lobular capillary proliferation', 'Multinucleated giant cells in a vascular stroma', 'Dense fibrous tissue with calcifications', 'Pseudoepitheliomatous hyperplasia'], correctIndex: 1, explanation: 'PGCG is characterized histologically by numerous multinucleated osteoclast-like giant cells within a cellular, vascular stroma, often with hemorrhagic areas and hemosiderin deposits.' },
+            ],
+            postTestQuestions: [
+              { id: 'rl-post1', question: 'Epulis fissuratum is caused by:', options: ['Pyogenic infection', 'Ill-fitting denture flanges', 'Vitamin C deficiency', 'Hormonal changes'], correctIndex: 1, explanation: 'Epulis fissuratum (denture epulis) is caused by chronic trauma from ill-fitting denture flanges. It presents as folds of hyperplastic fibrous tissue in the vestibular fold at the denture border.' },
+              { id: 'rl-post2', question: 'The radiograph in a patient with PGCG may show:', options: ['No bony changes', 'Cup-shaped resorption of underlying alveolar bone', 'Generalized osteoporosis', 'Root resorption'], correctIndex: 1, explanation: 'PGCG can erode the underlying alveolar bone, producing a characteristic "cup-shaped" or "saucerization" pattern of bone resorption visible on radiographs — this distinguishes it from purely soft-tissue reactive lesions.' },
+              { id: 'rl-post3', question: 'Peripheral ossifying fibroma (POF) differs from fibrous epulis by:', options: ['Containing calcifications/bone within fibrous stroma', 'Being softer', 'Occurring on the tongue', 'Having multinucleated giant cells'], correctIndex: 0, explanation: 'POF contains mineralized material (bone, cementum-like material, or dystrophic calcification) within its fibrous stroma — this distinguishes it from a fibrous epulis (focal fibrous hyperplasia), which contains only dense fibrous tissue without mineralization.' },
+              { id: 'rl-post4', question: 'The histology of pyogenic granuloma shows:', options: ['Multinucleated giant cells', 'Lobular capillary hemangioma pattern with inflammatory cells', 'Dense fibrous tissue with bone', 'Stratified squamous epithelium only'], correctIndex: 1, explanation: 'Pyogenic granuloma histology shows a lobular proliferation of granulation tissue with numerous endothelial-lined vascular channels, fibrin on the surface, and mixed acute/chronic inflammatory cells — often described as a "lobular capillary hemangioma."' },
+              { id: 'rl-post5', question: 'All excised reactive lesions should be:', options: ['Discarded — they are benign', 'Sent for histopathological examination', 'Cultured for bacteria', 'Fixed in ethanol'], correctIndex: 1, explanation: 'All excised reactive lesions should be submitted for histopathological examination. While most are benign reactive lesions, they can occasionally harbor dysplasia or malignancy — particularly in high-risk areas or in patients with other risk factors.' },
+            ],
+            flashcards: [
+              { front: 'Pyogenic granuloma histology', back: 'Lobular capillary hemangioma — immature granulation tissue, vascular channels, inflammatory cells' },
+              { front: 'Pyogenic granuloma in pregnancy', back: 'Common due to estrogen/progesterone — called "pregnancy tumor" or "pregnancy epulis"' },
+              { front: 'PGCG key histologic feature', back: 'Multinucleated giant cells (osteoclast-like) in vascular stroma' },
+              { front: 'PGCG can cause', back: 'Cup-shaped resorption of underlying alveolar bone' },
+              { front: 'Most common reactive gingival lesion', back: 'Fibrous epulis (focal fibrous hyperplasia)' },
+              { front: 'Epulis fissuratum cause', back: 'Ill-fitting denture flange — chronic trauma' },
+            ],
+          },
+          {
+            slug: 'salivary-gland-pathology',
+            title: 'Salivary Gland Pathology',
+            shortDescription: 'Mucocele, ranula, sialadenitis, Sjogren syndrome, and salivary gland tumors.',
+            difficulty: 'hard',
+            estimatedMinutes: 40,
+            yearTag: 'BDS3',
+            highYield: true,
+            learningObjectives: [
+              'Distinguish mucocele (extravasation vs retention) and ranula',
+              'Describe the features of Sjogren syndrome',
+              'Classify and describe common salivary gland tumors',
+              'Understand the clinical and histologic features of sialadenitis',
+            ],
+            notes: `<h2>Salivary Gland Pathology</h2>
+<h3>Mucocele</h3>
+<p><strong>Extravasation mucocele</strong>: Most common (>90%). Due to trauma/rupture of minor salivary gland duct → mucin pools in connective tissue. No epithelial lining. Lower lip is the most common site. Histology: mucin surrounded by granulation tissue and macrophages. Fluctuant blue/translucent swelling.</p>
+<p><strong>Retention mucocele (mucous retention cyst)</strong>: True cyst lined by epithelium. Due to duct obstruction by stone (sialolith) or scar. Less common.</p>
+<h3>Ranula</h3>
+<p>Large mucocele of the floor of the mouth arising from the sublingual gland or its duct. "Plunging ranula": extends through mylohyoid into neck. Appears as a bluish, dome-shaped swelling. Treatment: marsupialization or total excision with sublingual gland removal.</p>
+<h3>Sialadenitis</h3>
+<p><strong>Bacterial sialadenitis</strong>: Ascending infection (Staphylococcus aureus most common). Swollen, tender gland; pus from duct orifice. Common in dehydrated/post-op patients (parotid most affected).<br/>
+<strong>Viral sialadenitis (Mumps)</strong>: Paramyxovirus; affects parotid bilaterally. Predisposes to orchitis (males), oophoritis, pancreatitis.</p>
+<h3>Sjogren Syndrome (SS)</h3>
+<p>Autoimmune exocrinopathy: chronic lymphocytic infiltration and destruction of salivary and lacrimal glands.<br/>
+<strong>Primary SS</strong>: keratoconjunctivitis sicca + xerostomia alone.<br/>
+<strong>Secondary SS</strong>: with another autoimmune disease (RA most common; also SLE, scleroderma).<br/>
+<strong>Antibodies</strong>: Anti-SS-A (Ro) and Anti-SS-B (La) — most specific.<br/>
+<strong>Histology</strong>: Lymphocytic infiltration + acinar destruction. Epimyoepithelial islands (hyperplastic ductal epithelium surrounded by lymphocytes) on biopsy of minor salivary glands.<br/>
+<strong>Schirmer's test</strong>: Measures lacrimal gland output; &lt; 5 mm/5 min = positive.<br/>
+Risk: 40x increased risk of <strong>MALT lymphoma</strong>.</p>
+<h3>Salivary Gland Tumors</h3>
+<p><strong>Pleomorphic Adenoma (PA)</strong>: Most common salivary gland tumor (65%). Parotid most common site. Benign. Histology: epithelial component + chondromyxoid stroma (biphasic). Treatment: excision with cuff of normal tissue. Risk of malignant transformation (carcinoma ex-pleomorphic adenoma) if neglected.<br/>
+<strong>Warthin Tumor (Adenolymphoma)</strong>: Second most common. Exclusively in parotid. Bilateral in 10%. Smokers' tumor (associated with smoking). Histology: double layer of oncocytic epithelium (palisaded) over dense lymphoid stroma with germinal centers.<br/>
+<strong>Mucoepidermoid Carcinoma</strong>: Most common malignant salivary tumor overall; most common malignant tumor in children. Contains mucous, epidermoid, and intermediate cells.<br/>
+<strong>Adenoid Cystic Carcinoma (ACC)</strong>: Slow-growing but aggressive; perineural invasion is hallmark; cribriform pattern (Swiss-cheese). High late recurrence rate.</p>`,
+            keyPoints: [
+              'Mucocele: extravasation (no lining) most common; lower lip; due to trauma',
+              'Ranula: mucocele of floor of mouth from sublingual gland; "plunging" into neck',
+              'Sjogren syndrome: anti-SS-A (Ro) + anti-SS-B (La); 40x MALT lymphoma risk',
+              'Pleomorphic adenoma: most common salivary tumor; biphasic (epithelial + chondromyxoid stroma)',
+              'Warthin tumor: parotid only; bilateral 10%; smokers; oncocytic epithelium + lymphoid stroma',
+              'Most common malignant salivary tumor: mucoepidermoid carcinoma',
+              'Adenoid cystic carcinoma: perineural invasion; cribriform "Swiss-cheese" pattern',
+            ],
+            mnemonics: [
+              '"PP WM" = Pleomorphic (Parotid, most common), Warthin\'s (Parotid only, bilateral, smokers), Mucoepidermoid (malignant), Adenoid cystic (perineural)',
+              '"Sjogren = Dry eyes + Dry mouth" — keratoconjunctivitis sicca + xerostomia',
+            ],
+            clinicalRelevance: 'Xerostomia (dry mouth) in Sjogren syndrome leads to rampant cervical caries and oral candidiasis — dental management is critical. Parotid swelling in a smoker suggests Warthin tumor. Slow-growing parotid mass in an elderly patient — pleomorphic adenoma vs carcinoma ex-PA. Any salivary gland tumor with facial nerve palsy = malignant (parotid) until proven otherwise. Perineural spread in ACC explains why tumors recur at surgical margins.',
+            vivaQuestions: [
+              { q: 'How do you differentiate a mucocele from a ranula?', a: 'A mucocele is a pooling of mucin from minor salivary gland duct rupture, most commonly on the lower lip. A ranula is a large mucocele specifically of the floor of the mouth arising from the sublingual gland. A plunging ranula extends through the mylohyoid muscle into the neck. Both are most commonly extravasation type (no epithelial lining).' },
+              { q: 'What are the key antibodies in Sjogren syndrome and its main complication?', a: 'Key antibodies: Anti-SS-A (Ro) and Anti-SS-B (La). SS-B (La) is most specific for primary SS. The main serious complication is a 40-fold increased risk of developing MALT (mucosa-associated lymphoid tissue) B-cell lymphoma of the salivary glands.' },
+            ],
+            relatedTopics: ['Oral Cancer & OSCC', 'Oral White Lesions', 'Immune-mediated Diseases'],
+            preTestQuestions: [
+              { id: 'sgp-pre1', question: 'The most common salivary gland tumor is:', options: ['Warthin tumor', 'Mucoepidermoid carcinoma', 'Pleomorphic adenoma', 'Adenoid cystic carcinoma'], correctIndex: 2, explanation: 'Pleomorphic adenoma is the most common salivary gland tumor, accounting for ~65% of all salivary gland tumors. It most commonly occurs in the parotid gland.' },
+              { id: 'sgp-pre2', question: 'The most common type of mucocele is:', options: ['Retention mucocele (true cyst)', 'Extravasation mucocele (no lining)', 'Sialolith-induced cyst', 'Duct papilloma'], correctIndex: 1, explanation: 'Extravasation mucocele (>90% of cases) results from traumatic rupture of a minor salivary gland duct, spilling mucin into connective tissue without an epithelial lining. The lower lip is the most common site.' },
+              { id: 'sgp-pre3', question: 'Sjogren syndrome is characterized by:', options: ['Bacterial infection of parotid', 'Autoimmune destruction of salivary and lacrimal glands', 'Sialolith formation', 'Viral sialadenitis'], correctIndex: 1, explanation: 'Sjogren syndrome is an autoimmune exocrinopathy with chronic lymphocytic infiltration and destruction of salivary glands (causing xerostomia) and lacrimal glands (causing keratoconjunctivitis sicca/dry eyes).' },
+            ],
+            postTestQuestions: [
+              { id: 'sgp-post1', question: 'Adenoid cystic carcinoma is characterized by:', options: ['High cure rate', 'Perineural invasion and late recurrence', 'Exclusive parotid location', 'Lymphocytic infiltration'], correctIndex: 1, explanation: 'Adenoid cystic carcinoma has a tendency for perineural invasion (explaining post-surgical facial nerve palsy risk) and late recurrence (often 10–20 years post-surgery). The cribriform "Swiss-cheese" pattern is its histologic hallmark.' },
+              { id: 'sgp-post2', question: 'Warthin tumor (adenolymphoma) is associated with:', options: ['Alcohol consumption', 'Smoking', 'HPV infection', 'Sjogren syndrome'], correctIndex: 1, explanation: 'Warthin tumor has a strong association with cigarette smoking. It occurs exclusively in the parotid gland, and is bilateral in ~10% of cases.' },
+              { id: 'sgp-post3', question: 'The most common malignant salivary gland tumor is:', options: ['Adenoid cystic carcinoma', 'Acinic cell carcinoma', 'Mucoepidermoid carcinoma', 'Carcinoma ex-pleomorphic adenoma'], correctIndex: 2, explanation: 'Mucoepidermoid carcinoma is the most common malignant salivary gland tumor overall. It is also the most common malignant salivary gland tumor in children. It contains mucous, epidermoid, and intermediate cells.' },
+              { id: 'sgp-post4', question: 'Anti-SS-A (Ro) and Anti-SS-B (La) antibodies are specific for:', options: ['Rheumatoid arthritis', 'Sjogren syndrome', 'Systemic lupus erythematosus only', 'Pemphigus vulgaris'], correctIndex: 1, explanation: 'Anti-SS-A (Ro) and Anti-SS-B (La) are characteristic antibodies for Sjogren syndrome. Anti-SS-B is most specific for primary SS. Anti-SS-A can also be found in SLE.' },
+              { id: 'sgp-post5', question: 'In Sjogren syndrome, the minor salivary gland biopsy shows:', options: ['Granulomas with giant cells', 'Epimyoepithelial islands with lymphocytic infiltration', 'Dense fibrous replacement', 'Mucinous transformation'], correctIndex: 1, explanation: 'Minor salivary gland biopsy in Sjogren syndrome shows lymphocytic infiltration (foci of 50+ lymphocytes) with acinar destruction and epimyoepithelial islands — hyperplastic ductal epithelium surrounded by lymphocytes. A focus score of ≥1 foci/4 mm² confirms the diagnosis.' },
+            ],
+            flashcards: [
+              { front: 'Mucocele most common type', back: 'Extravasation (no lining, >90%) — lower lip — due to trauma' },
+              { front: 'Ranula', back: 'Large mucocele of floor of mouth from sublingual gland; plunging = extends into neck' },
+              { front: 'Sjogren antibodies', back: 'Anti-SS-A (Ro) + Anti-SS-B (La); SS-B most specific' },
+              { front: 'Sjogren complication', back: '40x increased risk of MALT B-cell lymphoma' },
+              { front: 'Most common salivary tumor', back: 'Pleomorphic adenoma (65%) — parotid most common site' },
+              { front: 'Most common malignant salivary tumor', back: 'Mucoepidermoid carcinoma' },
+              { front: 'Adenoid cystic carcinoma hallmark', back: 'Perineural invasion + cribriform "Swiss-cheese" pattern' },
+            ],
+          },
+          {
+            slug: 'potentially-malignant-disorders',
+            title: 'Oral Potentially Malignant Disorders (PMDs)',
+            shortDescription: 'Leukoplakia, erythroplakia, submucous fibrosis, and dysplasia grading.',
+            difficulty: 'hard',
+            estimatedMinutes: 40,
+            yearTag: 'BDS3',
+            highYield: true,
+            learningObjectives: [
+              'Define potentially malignant disorders (PMDs) and list key examples',
+              'Classify and grade oral epithelial dysplasia',
+              'Distinguish homogeneous from non-homogeneous leukoplakia',
+              'Understand the malignant transformation rates of key PMDs',
+            ],
+            notes: `<h2>Oral Potentially Malignant Disorders (PMDs)</h2>
+<h3>Definition</h3>
+<p>PMDs (WHO 2005; previously termed "precancerous lesions/conditions") are oral mucosal abnormalities associated with an increased risk of oral cancer. They carry a risk of malignant transformation but are not inevitably premalignant.</p>
+<h3>Leukoplakia</h3>
+<p><strong>Definition</strong>: A predominantly white patch that cannot be wiped off and cannot be classified as any other definable lesion. A clinical diagnosis of exclusion.<br/>
+<strong>Types</strong>:<br/>
+<em>Homogeneous leukoplakia</em>: Uniformly white, flat, thin patch. Lower malignant transformation (MT) rate (~1–3%).<br/>
+<em>Non-homogeneous leukoplakia</em>: Nodular (speckled), verrucous, or erythroleukoplakia. Higher MT rate (~15–20%).<br/>
+<em>Proliferative Verrucous Leukoplakia (PVL)</em>: Multifocal, progressive, high MT rate (60–70%). Strongly associated with HPV.<br/>
+<strong>Risk factors</strong>: Tobacco (smoke > smokeless), alcohol, areca nut, HPV, sanguinaria.<br/>
+<strong>Histology</strong>: Epithelial dysplasia (mild, moderate, severe) or carcinoma in situ. Key changes: nuclear hyperchromatism, loss of polarity, individual cell keratinization, drop-shaped rete ridges, increased N:C ratio.</p>
+<h3>Erythroplakia</h3>
+<p><strong>Definition</strong>: Red velvety patch that cannot be attributed to any other cause.<br/>
+<strong>Significance</strong>: Highest malignant potential of all PMDs — 91% show severe dysplasia, carcinoma in situ, or invasive SCC on biopsy. Always biopsy.<br/>
+<strong>Site</strong>: Floor of mouth, ventral tongue, soft palate (HPV-associated sites).</p>
+<h3>Oral Submucous Fibrosis (OSMF)</h3>
+<p><strong>Cause</strong>: Areca nut (betel nut) chewing. Arecoline → juxtaepithelial fibrosis.<br/>
+<strong>Features</strong>: Burning sensation, progressive trismus (limited mouth opening), blanching of mucosa, fibrous bands in buccal mucosa and palate.<br/>
+<strong>Histology</strong>: Subepithelial hyalinized collagen (juxtaepithelial fibrosis) + atrophic epithelium with variable dysplasia.<br/>
+<strong>MT rate</strong>: 7–13% overall. Classified as PMD by WHO.</p>
+<h3>Oral Epithelial Dysplasia Grading</h3>
+<p><strong>Mild dysplasia</strong>: Changes in lower 1/3 of epithelium.<br/>
+<strong>Moderate dysplasia</strong>: Changes in lower 2/3 of epithelium.<br/>
+<strong>Severe dysplasia</strong>: Changes involving > 2/3 of epithelium (approaching carcinoma in situ).<br/>
+<strong>Carcinoma in situ</strong>: Full-thickness dysplastic changes without basement membrane invasion.</p>`,
+            keyPoints: [
+              'PMD = potentially malignant (not inevitably premalignant)',
+              'Leukoplakia: white patch by exclusion; non-homogeneous type has higher MT rate',
+              'Erythroplakia: highest MT rate (91% show severe dysplasia/CIS/SCC) — always biopsy',
+              'OSMF: caused by areca nut (arecoline); juxtaepithelial fibrosis; trismus; MT rate 7–13%',
+              'Dysplasia graded by thirds: mild (lower 1/3), moderate (2/3), severe (>2/3)',
+              'PVL: multifocal verrucous leukoplakia; 60–70% MT rate; HPV-associated',
+            ],
+            mnemonics: [
+              '"Erythroplakia is Evil" — highest malignant transformation rate of all PMDs',
+              '"OSMF = Oral Stiffness from Mutagen (areca nut) Fibrosis"',
+              '"Dysplasia thirds: 1,2,3 = mild, moderate, severe"',
+            ],
+            clinicalRelevance: 'Erythroplakia and non-homogeneous leukoplakia mandate immediate biopsy. OSMF patients should be screened for OSCC at every visit — limited mouth opening hinders examination. Tobacco cessation is the most important intervention. In India, the high prevalence of OSMF from gutkha/pan masala use makes this a public health priority for dental awareness.',
+            vivaQuestions: [
+              { q: 'What is erythroplakia and why is it clinically significant?', a: 'Erythroplakia is a bright red, velvety mucosal patch that cannot be attributed to any specific cause — it is a diagnosis of exclusion like leukoplakia. It is clinically significant because up to 91% of erythroplakia lesions show severe dysplasia, carcinoma in situ, or invasive SCC on histology — the highest malignant transformation potential of all PMDs. All erythroplakic lesions must be biopsied.' },
+              { q: 'How is oral epithelial dysplasia graded?', a: 'Oral epithelial dysplasia is graded by the extent of dysplastic changes within the epithelial thickness: Mild dysplasia = lower 1/3; Moderate dysplasia = lower 2/3; Severe dysplasia = more than 2/3 of epithelium. Carcinoma in situ = full-thickness dysplastic changes with intact basement membrane. Key architectural changes include: drop-shaped rete ridges, loss of polarity, nuclear hyperchromatism, individual cell keratinization, increased mitoses.' },
+            ],
+            relatedTopics: ['Oral Cancer & OSCC', 'Oral White Lesions', 'Reactive Lesions'],
+            preTestQuestions: [
+              { id: 'pmd-pre1', question: 'Erythroplakia is significant because:', options: ['It is always benign', 'It has the highest malignant transformation rate of all PMDs', 'It is caused by candida only', 'It cannot be biopsied'], correctIndex: 1, explanation: 'Erythroplakia has the highest malignant potential of all oral potentially malignant disorders — approximately 91% show severe dysplasia, carcinoma in situ, or invasive squamous cell carcinoma on biopsy.' },
+              { id: 'pmd-pre2', question: 'Oral submucous fibrosis is primarily associated with:', options: ['Smoking cigarettes', 'Areca nut (betel nut) chewing', 'Alcohol consumption', 'HPV infection'], correctIndex: 1, explanation: 'OSMF is strongly associated with areca nut (betel nut) chewing. Arecoline in areca nut stimulates fibroblast activity and collagen formation, causing juxtaepithelial fibrosis in the oral submucosa.' },
+              { id: 'pmd-pre3', question: 'Moderate oral epithelial dysplasia involves:', options: ['Lower 1/3 of epithelium', 'Lower 2/3 of epithelium', 'Full thickness', 'Upper 1/3 of epithelium only'], correctIndex: 1, explanation: 'Moderate oral epithelial dysplasia involves the lower 2/3 of the epithelial thickness with dysplastic features. Mild dysplasia = lower 1/3; Severe = more than 2/3.' },
+            ],
+            postTestQuestions: [
+              { id: 'pmd-post1', question: 'Homogeneous leukoplakia has a malignant transformation rate of approximately:', options: ['<5% (1–3%)', '15–20%', '30–40%', '60–70%'], correctIndex: 0, explanation: 'Homogeneous (uniformly white, flat) leukoplakia has a relatively low malignant transformation rate of approximately 1–3%. Non-homogeneous types have higher rates (15–20%), and proliferative verrucous leukoplakia (PVL) has the highest (60–70%).' },
+              { id: 'pmd-post2', question: 'The histological hallmark of OSMF is:', options: ['Dense lymphocytic infiltration', 'Juxtaepithelial hyalinized collagen (subepithelial fibrosis)', 'Multinucleated giant cells', 'Pseudoepitheliomatous hyperplasia'], correctIndex: 1, explanation: 'OSMF is characterized by juxtaepithelial (subepithelial) hyalinized fibrous tissue — dense collagen deposits just beneath a thin (atrophic) epithelium. This fibrosis causes the characteristic blanching and trismus.' },
+              { id: 'pmd-post3', question: 'Proliferative verrucous leukoplakia (PVL) is associated with:', options: ['Nicotine alone', 'HPV infection and high malignant transformation (60–70%)', 'Candida primarily', 'Submucous fibrosis'], correctIndex: 1, explanation: 'PVL is a distinct, aggressive form of leukoplakia that is multifocal, progressive, and strongly associated with HPV. It has a very high malignant transformation rate of 60–70% over time.' },
+              { id: 'pmd-post4', question: 'Carcinoma in situ differs from severe dysplasia by:', options: ['Basement membrane invasion', 'Full-thickness dysplastic changes with intact basement membrane', 'The presence of mitoses', 'The type of cells involved'], correctIndex: 1, explanation: 'Carcinoma in situ shows full-thickness dysplastic changes throughout the epithelium — the cells look malignant — but the basement membrane is intact with no invasion into connective tissue. When invasion occurs, it becomes invasive squamous cell carcinoma.' },
+              { id: 'pmd-post5', question: 'Non-homogeneous leukoplakia has a higher MT rate than homogeneous because:', options: ['It is larger', 'It is associated with more severe underlying dysplasia', 'It occurs in younger patients', 'It is caused by different organisms'], correctIndex: 1, explanation: 'Non-homogeneous leukoplakia (speckled, nodular, erythroleukoplakia, verrucous) is associated with higher grades of epithelial dysplasia and therefore a higher malignant transformation rate (~15–20% vs 1–3% for homogeneous).' },
+            ],
+            flashcards: [
+              { front: 'PMD with highest MT rate', back: 'Erythroplakia (~91% show severe dysplasia/CIS/SCC)' },
+              { front: 'OSMF cause', back: 'Areca nut chewing (arecoline stimulates fibrosis)' },
+              { front: 'OSMF histology hallmark', back: 'Juxtaepithelial hyalinized collagen (subepithelial fibrosis)' },
+              { front: 'Mild dysplasia', back: 'Lower 1/3 of epithelium' },
+              { front: 'Carcinoma in situ vs invasive', back: 'CIS: full-thickness dysplasia, intact BM. Invasive: BM breached' },
+              { front: 'PVL MT rate', back: '60–70%; multifocal, HPV-associated' },
+            ],
+          },
+          {
+            slug: 'bone-pathology',
+            title: 'Bone Pathology of the Jaws',
+            shortDescription: 'Fibrous dysplasia, Paget\'s disease, cherubism, and giant cell lesions of bone.',
+            difficulty: 'hard',
+            estimatedMinutes: 35,
+            yearTag: 'BDS3',
+            highYield: false,
+            learningObjectives: [
+              'Describe the radiographic and histologic features of fibrous dysplasia',
+              'Explain the features and complications of Paget\'s disease of bone',
+              'Describe cherubism and its inheritance pattern',
+              'Differentiate central giant cell granuloma from giant cell tumor',
+            ],
+            notes: `<h2>Bone Pathology of the Jaws</h2>
+<h3>Fibrous Dysplasia (FD)</h3>
+<p>A benign developmental (non-neoplastic) condition where normal bone is replaced by fibrous connective tissue containing islands of woven (immature) bone trabeculae.<br/>
+<strong>Cause</strong>: Post-zygotic mutation of the GNAS gene (encodes Gs-alpha protein).<br/>
+<strong>Types</strong>: Monostotic FD (one bone; jaws common — maxilla > mandible), Polyostotic FD (multiple bones — McCune-Albright syndrome + café-au-lait spots + endocrinopathy).<br/>
+<strong>Radiography</strong>: Classic "<strong>ground glass</strong>" (orange peel) appearance. The lesion blends with adjacent bone (no clear border — no cortication).<br/>
+<strong>Histology</strong>: Woven bone trabeculae in shapes like "<strong>Chinese letters/characters</strong>" (irregular curved spicules of woven bone in a fibrous stroma).<br/>
+<strong>Clinical</strong>: Painless expansion of jaw; often stabilizes at puberty. Sarcomatous transformation rare (0.5%) but increased in polyostotic FD with radiation history.</p>
+<h3>Paget's Disease of Bone (Osteitis Deformans)</h3>
+<p>Disorder of bone remodeling — hyperactive osteoclasts (mosaic cement lines — "jigsaw puzzle bone").<br/>
+<strong>Stages</strong>: Osteolytic (destructive) → Mixed → Osteoblastic (sclerotic/inactive).<br/>
+<strong>Biochemistry</strong>: Markedly elevated <strong>serum alkaline phosphatase</strong>; normal serum Ca and P (usually).<br/>
+<strong>Oral manifestations</strong>: Enlargement of maxilla ("leontiasis ossea"), loss of lamina dura, hypercementosis (roots enveloped by excess cementum), dentures become ill-fitting.<br/>
+<strong>Radiography</strong>: "Cotton-wool" appearance (skull). Jaw: mixed radiolucent and radiopaque.<br/>
+<strong>Complication</strong>: Osteogenic sarcoma (1% risk — most serious complication).</p>
+<h3>Cherubism</h3>
+<p>Autosomal dominant condition (SH3BP2 gene) — bilateral, symmetric expansion of the posterior mandible (angles). Gives cherub-like upward gaze (eyes pulled up by fibrous tissue). Histology: giant cells in fibrous stroma (like CGCG). Regresses at puberty.</p>
+<h3>Central Giant Cell Granuloma (CGCG)</h3>
+<p>Intraosseous reactive lesion (vs giant cell tumor of long bones — truly neoplastic).<br/>
+<strong>Location</strong>: Anterior to first molar; mandible > maxilla; crosses midline. More common in females < 30 years.<br/>
+<strong>Radiography</strong>: Well-defined multilocular radiolucency ("soap-bubble" pattern).<br/>
+<strong>Histology</strong>: Multinucleated giant cells in a cellular fibrous stroma (like PGCG but intraosseous).<br/>
+<strong>Treatment</strong>: Curettage; intralesional corticosteroids or calcitonin for aggressive lesions; anti-RANK ligand therapy (denosumab) for aggressive/recurrent.</p>`,
+            keyPoints: [
+              'Fibrous dysplasia: GNAS mutation; ground-glass X-ray; Chinese-letter bone trabeculae histology',
+              'Fibrous dysplasia lesion has no capsule — blends with surrounding bone (no cortication)',
+              'Paget\'s disease: mosaic cement lines ("jigsaw puzzle"); cotton-wool X-ray; elevated ALP; hypercementosis',
+              'Paget\'s complication: osteosarcoma (1%); markedly elevated ALP is key lab finding',
+              'Cherubism: bilateral mandible angles; autosomal dominant; regresses at puberty',
+              'CGCG: anterior mandible; multilocular "soap bubble"; giant cells in fibrous stroma; female < 30',
+            ],
+            mnemonics: [
+              '"FD = Ground Glass + Chinese Letters" (radiograph + histology mnemonics)',
+              '"Paget = Cotton Wool + Mosaic Cement Lines + ALP Up" — 3 key facts',
+              '"CGCG = Crossed midline, Giant cells, Gingival counterpart is PGCG"',
+            ],
+            clinicalRelevance: 'Fibrous dysplasia stabilizes at puberty — avoid surgery until then. Paget\'s disease patients on bisphosphonates have risk of BRONJ (bisphosphonate-related osteonecrosis of jaws) during extractions — always take careful medication history. Hypercementosis in Paget\'s makes extractions difficult (roots fused to bone). CGCG vs brown tumor of hyperparathyroidism — identical histology, differentiated by serum calcium and PTH levels.',
+            vivaQuestions: [
+              { q: 'What are the radiographic features of fibrous dysplasia in the jaws?', a: 'Fibrous dysplasia in the jaws appears as a "ground glass" or "orange peel" radiolucency/opacity. The lesion blends gradually with the surrounding normal bone without a clear border or cortication. There is no capsule. The thinned cortex is expanded but usually intact.' },
+              { q: 'What distinguishes Paget\'s disease histologically and what is its most serious complication?', a: 'Histologically, Paget\'s disease shows a "mosaic pattern" of cement lines (jigsaw puzzle appearance) — irregular, interconnected basophilic cement lines due to repeated cycles of resorption and apposition. The most serious complication is osteogenic sarcoma (approximately 1% risk), which presents as sudden pain and rapid expansion of a previously stable Paget lesion.' },
+            ],
+            relatedTopics: ['Odontogenic Cysts & Tumors', 'Reactive Lesions', 'Periodontal Disease Pathology'],
+            preTestQuestions: [
+              { id: 'bp-pre1', question: 'The radiographic appearance of fibrous dysplasia is:', options: ['Cotton-wool', 'Soap-bubble', 'Ground glass (orange peel)', 'Moth-eaten'], correctIndex: 2, explanation: 'Fibrous dysplasia classically appears as a "ground glass" (orange peel) radiopacity that blends with the surrounding bone without a clear corticated border.' },
+              { id: 'bp-pre2', question: 'The most serious complication of Paget\'s disease is:', options: ['Pathological fracture', 'Osteogenic sarcoma', 'Hypercalcemia', 'Renal calculi'], correctIndex: 1, explanation: 'The most serious complication of Paget\'s disease of bone is malignant transformation to osteogenic sarcoma — occurring in approximately 1% of patients, usually in polyostotic disease.' },
+              { id: 'bp-pre3', question: 'The laboratory finding most characteristic of Paget\'s disease is:', options: ['Elevated serum calcium', 'Elevated serum alkaline phosphatase', 'Elevated serum phosphate', 'Decreased PTH'], correctIndex: 1, explanation: 'Markedly elevated serum alkaline phosphatase (ALP) is the hallmark laboratory finding in Paget\'s disease, reflecting high osteoblastic activity during the mixed and osteoblastic phases. Serum calcium and phosphate are usually normal.' },
+            ],
+            postTestQuestions: [
+              { id: 'bp-post1', question: 'Fibrous dysplasia is caused by a mutation in:', options: ['PTCH1 gene', 'GNAS gene (Gs-alpha protein)', 'SH3BP2 gene', 'TP53 gene'], correctIndex: 1, explanation: 'Fibrous dysplasia is caused by a post-zygotic somatic mutation in the GNAS gene, which encodes the Gs-alpha subunit of a G-protein. This mutation leads to constitutive activation of adenylyl cyclase, causing increased cell proliferation and fibrous tissue replacement of normal bone.' },
+              { id: 'bp-post2', question: 'Cherubism is characterized by:', options: ['Unilateral jaw expansion', 'Bilateral symmetric expansion of posterior mandible (angles)', 'Multiple jaw cysts', 'Hypercalcemia'], correctIndex: 1, explanation: 'Cherubism is characterized by bilateral, symmetric expansion of the posterior mandible (angles and rami), giving a cherub-like facial appearance with upward gaze. It is autosomal dominant (SH3BP2 mutation) and usually regresses after puberty.' },
+              { id: 'bp-post3', question: 'Central giant cell granuloma (CGCG) most commonly occurs:', options: ['In the maxillary sinus', 'Anteriorly in the mandible, crossing the midline', 'Only in posterior mandible molars', 'In the condyle of the mandible'], correctIndex: 1, explanation: 'CGCG occurs most commonly in the anterior mandible (anterior to the first molar region), and may cross the midline. It is more common in females under 30 years of age.' },
+              { id: 'bp-post4', question: 'The histological hallmark of Paget\'s disease is:', options: ['Woven bone with Chinese letters', 'Mosaic cement lines (jigsaw puzzle pattern)', 'Giant cells in fibrous stroma', 'Amyloid deposits'], correctIndex: 1, explanation: 'Paget\'s disease shows a "mosaic" or "jigsaw puzzle" pattern of cement lines — irregular, basophilic reversal lines connecting areas of lamellar bone formed during repeated cycles of resorption and apposition.' },
+              { id: 'bp-post5', question: 'Hypercementosis in Paget\'s disease causes:', options: ['Root resorption', 'Difficult tooth extraction (roots fused to alveolar bone)', 'Hypersensitivity', 'Periapical infection'], correctIndex: 1, explanation: 'Hypercementosis in Paget\'s disease causes excessive cementum deposition around the roots, which can fuse the roots to the alveolar bone — making tooth extraction extremely difficult and risking jaw fracture.' },
+            ],
+            flashcards: [
+              { front: 'Fibrous dysplasia X-ray appearance', back: 'Ground glass (orange peel) — blends with bone, no clear border' },
+              { front: 'Fibrous dysplasia histology', back: 'Woven bone trabeculae in "Chinese letter" shapes in fibrous stroma' },
+              { front: 'Paget\'s disease X-ray (skull)', back: 'Cotton-wool appearance; jaw: mixed radiolucent + radiopaque' },
+              { front: 'Paget\'s disease histology', back: 'Mosaic cement lines — jigsaw puzzle / crazy paving pattern' },
+              { front: 'Paget\'s disease lab finding', back: 'Markedly elevated serum alkaline phosphatase (ALP)' },
+              { front: 'CGCG radiograph', back: 'Multilocular "soap-bubble" radiolucency — anterior mandible' },
             ],
           },
         ]

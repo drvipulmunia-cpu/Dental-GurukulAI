@@ -1,10 +1,11 @@
 import { Link, useLocation } from "wouter";
-import { BookOpen, Home, Activity, BrainCircuit, GraduationCap } from "lucide-react";
+import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/home", icon: Home, label: "Home" },
   { href: "/subjects", icon: BookOpen, label: "Subjects" },
+  { href: "/tests", icon: ClipboardList, label: "Tests" },
   { href: "/ai-tutor", icon: BrainCircuit, label: "AI Tutor" },
   { href: "/progress", icon: Activity, label: "Progress" },
 ];
