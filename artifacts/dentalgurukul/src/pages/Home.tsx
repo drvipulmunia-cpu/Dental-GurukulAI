@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Flame, Star, BrainCircuit, ChevronRight, Sparkles } from "lucide-react";
-import { format, isToday, isPast } from "date-fns";
+import { isPast } from "date-fns";
 
 export default function Home() {
   const { user } = useUser();
@@ -44,16 +44,14 @@ export default function Home() {
     lastOpenedSlug
   ) : null;
 
-  // Find due revisions
+  // Find due revisions using stored revisionDueAt dates
   const dueRevisions = Object.entries(progress)
-    .filter(([_, p]) => p.completed && p.postScore !== null)
-    .map(([slug, p]) => {
+    .filter(([_, p]) => p.completed && p.revisionDueAt && isPast(new Date(p.revisionDueAt)))
+    .map(([slug]) => {
       const topic = topics.find(t => t.slug === slug);
-      // Rough mock of due date
-      const isDue = p.revisedAt ? isPast(new Date(new Date(p.revisedAt).getTime() + 3*24*60*60*1000)) : false;
-      return { topic, isDue };
+      return { topic };
     })
-    .filter(x => x.isDue && x.topic)
+    .filter(x => x.topic)
     .slice(0, 3);
 
   const recommendedTopics = topics.filter(t => !progress[t.slug]?.completed).slice(0, 2);
@@ -191,10 +189,10 @@ export default function Home() {
             <CardContent className="space-y-3">
               {dueRevisions.length > 0 ? (
                 dueRevisions.map((rev, i) => (
-                  <Link key={i} href={`/flashcards/${rev.topic?.subjectSlug}/${rev.topic?.slug}`}>
+                  <Link key={i} href={`/flashcards/${rev.topic!.subjectSlug}/${rev.topic!.slug}`}>
                     <div className="bg-white p-3 rounded-lg border border-amber-100 hover:border-amber-300 transition-colors cursor-pointer">
-                      <p className="font-medium text-sm">{rev.topic?.title}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{rev.topic?.subjectTitle}</p>
+                      <p className="font-medium text-sm">{rev.topic!.title}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{rev.topic!.subjectTitle}</p>
                     </div>
                   </Link>
                 ))

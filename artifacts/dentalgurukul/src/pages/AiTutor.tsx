@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useAiAsk } from "@workspace/api-client-react";
+import type { AiAskBodyMode } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { BrainCircuit, Send, Sparkles, User, BookOpen, Stethoscope, Lightbulb, Activity } from "lucide-react";
+import { BrainCircuit, Send, Sparkles, User, BookOpen, Stethoscope, Lightbulb, Activity, GitCompare } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -12,13 +13,21 @@ type Message = {
   content: string;
 };
 
-const QUICK_ACTIONS = [
+type QuickAction = {
+  id: AiAskBodyMode;
+  label: string;
+  icon: React.FC<React.SVGProps<SVGSVGElement>>;
+  prompt: string;
+};
+
+const QUICK_ACTIONS: QuickAction[] = [
   { id: 'simple', label: 'Explain Simply', icon: Lightbulb, prompt: 'Please explain this concept simply, as if to a beginner dental student:' },
   { id: 'exam', label: 'Exam Mode', icon: BookOpen, prompt: 'Generate a long essay type question and standard answer key for:' },
   { id: 'viva', label: 'Viva Mode', icon: User, prompt: 'Ask me a viva question about this topic and wait for my answer:' },
   { id: 'clinical', label: 'Clinical Rele.', icon: Stethoscope, prompt: 'Explain the clinical relevance and application of:' },
   { id: 'mnemonic', label: 'Generate Mnemonic', icon: Sparkles, prompt: 'Create a memorable and easy mnemonic for:' },
   { id: 'revision', label: 'Rapid Revision', icon: Activity, prompt: 'Give me 5 rapid fire bullet points for quick revision on:' },
+  { id: 'compare', label: 'Compare Topics', icon: GitCompare, prompt: 'Compare and contrast the following two dental concepts:' },
 ];
 
 export default function AiTutor() {
@@ -35,19 +44,19 @@ export default function AiTutor() {
     }
   }, [messages, askMutation.isPending]);
 
-  const handleSend = (text: string, mode: string = "standard", prefix: string = "") => {
+  const handleSend = (text: string, mode: AiAskBodyMode = "standard", prefix: string = "") => {
     if (!text.trim()) return;
 
     const userMsg = prefix ? `${prefix} ${text}` : text;
-    const displayMsg = text; // Just show what they typed/clicked, not the prompt wrapper
-    
+    const displayMsg = prefix ? `[${mode.charAt(0).toUpperCase() + mode.slice(1)} mode] ${text}` : text;
+
     setMessages(prev => [...prev, { role: 'user', content: displayMsg }]);
     setInput("");
 
     askMutation.mutate({
       data: {
         question: userMsg,
-        mode: mode as any,
+        mode,
       }
     }, {
       onSuccess: (data) => {
@@ -90,9 +99,9 @@ export default function AiTutor() {
               )}
             >
               <div className={cn(
-                "p-4 rounded-2xl text-[15px] leading-relaxed shadow-sm",
-                msg.role === 'user' 
-                  ? "bg-primary text-primary-foreground rounded-br-sm" 
+                "p-4 rounded-2xl text-[15px] leading-relaxed shadow-sm whitespace-pre-wrap",
+                msg.role === 'user'
+                  ? "bg-primary text-primary-foreground rounded-br-sm"
                   : "bg-white border border-border rounded-bl-sm prose prose-sm max-w-none"
               )}>
                 {msg.content}
@@ -111,17 +120,15 @@ export default function AiTutor() {
       </ScrollArea>
 
       <div className="p-4 bg-white border-t border-border space-y-4">
-        {/* Quick Actions */}
         <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4">
           {QUICK_ACTIONS.map(action => (
             <button
               key={action.id}
               onClick={() => {
-                if (input) {
+                if (input.trim()) {
                   handleSend(input, action.id, action.prompt);
                 } else {
                   setInput(`${action.prompt} `);
-                  // Focus input visually implies they need to finish the thought
                 }
               }}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-violet-200 bg-violet-50 text-violet-700 text-sm font-medium whitespace-nowrap hover:bg-violet-100 transition-colors shrink-0"
@@ -140,9 +147,9 @@ export default function AiTutor() {
             className="h-12 bg-gray-50 border-gray-200 focus-visible:ring-violet-500"
             disabled={askMutation.isPending}
           />
-          <Button 
-            type="submit" 
-            size="icon" 
+          <Button
+            type="submit"
+            size="icon"
             className="h-12 w-12 bg-violet-600 hover:bg-violet-700"
             disabled={!input.trim() || askMutation.isPending}
           >
