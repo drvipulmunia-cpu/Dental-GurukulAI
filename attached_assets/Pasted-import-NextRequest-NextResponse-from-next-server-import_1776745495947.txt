@@ -1,0 +1,77 @@
+import { NextRequest, NextResponse } from "next/server";
+import OpenAI from "openai";
+import { DG_MENTOR_SYSTEM_PROMPT } from "@/lib/dgMentorPrompt";
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+export async function POST(req: NextRequest) {
+  try {
+    const { message, history = [] } = await req.json();
+
+    const conversationText = history
+      .slice(-8)
+      .map((item: { role: string; content: string }) => `${item.role}: ${item.content}`)
+      .join("\n");
+
+    const input = `
+System behavior:
+${DG_MENTOR_SYSTEM_PROMPT}
+
+Conversation history:
+${conversationText}
+
+Student asks:
+${message}
+`;
+
+    const response = await client.responses.create({
+      model: "gpt-4.1-mini",
+      input,
+      text: {
+        format: {
+          type: "json_schema",
+          name: "dg_mentor_response",
+          schema: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              reply: { type: "string" },
+              follow_up: { type: "string" },
+              quick_actions: {
+                type: "array",
+                items: { type: "string" }
+              },
+              memory_tip: { type: "string" },
+              quiz: {
+                type: "object",
+                additionalProperties: false,
+                properties: {
+                  question: { type: "string" },
+                  answer: { type: "string" }
+                },
+                required: ["question", "answer"]
+              }
+            },
+            required: ["reply", "follow_up", "quick_actions", "memory_tip", "quiz"]
+          }
+        }
+      }
+    });
+
+    const raw = response.output_text || "{}";
+    const data = JSON.parse(raw);
+
+    return NextResponse.json({ success: true, data });
+  } catch (error) {
+    console.error("Mentor API error:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to generate mentor response."
+      },
+      { status: 500 }
+    );
+  }
+}

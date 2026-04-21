@@ -10,6 +10,24 @@ export interface HealthStatus {
 }
 
 /**
+ * Who said this message
+ */
+export type AiHistoryItemRole =
+  (typeof AiHistoryItemRole)[keyof typeof AiHistoryItemRole];
+
+export const AiHistoryItemRole = {
+  user: "user",
+  assistant: "assistant",
+} as const;
+
+export interface AiHistoryItem {
+  /** Who said this message */
+  role: AiHistoryItemRole;
+  /** The message text */
+  content: string;
+}
+
+/**
  * AI response mode
  */
 export type AiAskBodyMode = (typeof AiAskBodyMode)[keyof typeof AiAskBodyMode];
@@ -53,6 +71,8 @@ export interface AiAskBody {
   userLevel?: AiAskBodyUserLevel;
   /** Second topic for compare mode (optional) */
   compareWith?: string;
+  /** Conversation history (last N messages for context) */
+  history?: AiHistoryItem[];
 }
 
 export interface AiExplainWrongAnswerBody {

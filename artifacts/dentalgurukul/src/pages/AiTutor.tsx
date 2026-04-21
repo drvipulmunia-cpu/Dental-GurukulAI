@@ -207,6 +207,14 @@ export default function AiTutor() {
     const modeLabel = MODE_LABEL[mode];
     const displayMsg = modeLabel ? `[${modeLabel}] ${trimmed}` : trimmed;
 
+    const history = messages
+      .filter((m) => m.role === "user" || m.role === "ai")
+      .slice(-8)
+      .map((m) => ({
+        role: (m.role === "ai" ? "assistant" : "user") as "user" | "assistant",
+        content: m.content,
+      }));
+
     setMessages((prev) => [...prev, { role: "user", content: displayMsg }]);
     setInput("");
 
@@ -219,6 +227,7 @@ export default function AiTutor() {
           subject: user?.examGoal
             ? `Student context: ${user.year || "BDS"} student preparing for ${user.examGoal}`
             : undefined,
+          history,
         },
       },
       {

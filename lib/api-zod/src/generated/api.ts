@@ -49,6 +49,15 @@ export const AiAskBody = zod.object({
     .string()
     .optional()
     .describe("Second topic for compare mode (optional)"),
+  history: zod
+    .array(
+      zod.object({
+        role: zod.enum(["user", "assistant"]).describe("Who said this message"),
+        content: zod.string().describe("The message text"),
+      }),
+    )
+    .optional()
+    .describe("Conversation history (last N messages for context)"),
 });
 
 export const AiAskResponse = zod.object({

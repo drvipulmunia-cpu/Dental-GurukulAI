@@ -89,6 +89,20 @@ components:
       required:
         - status
 
+    AiHistoryItem:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+          description: Who said this message
+        content:
+          type: string
+          description: The message text
+      required:
+        - role
+        - content
+
     AiAskBody:
       type: object
       properties:
@@ -112,6 +126,11 @@ components:
         compareWith:
           type: string
           description: Second topic for compare mode (optional)
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiHistoryItem"
+          description: Conversation history (last N messages for context)
       required:
         - question
         - mode

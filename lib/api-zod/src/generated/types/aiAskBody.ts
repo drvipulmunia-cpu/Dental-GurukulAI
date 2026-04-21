@@ -7,6 +7,7 @@
  */
 import type { AiAskBodyMode } from "./aiAskBodyMode";
 import type { AiAskBodyUserLevel } from "./aiAskBodyUserLevel";
+import type { AiHistoryItem } from "./aiHistoryItem";
 
 export interface AiAskBody {
   /** The user's question or prompt */
@@ -21,4 +22,6 @@ export interface AiAskBody {
   userLevel?: AiAskBodyUserLevel;
   /** Second topic for compare mode (optional) */
   compareWith?: string;
+  /** Conversation history (last N messages for context) */
+  history?: AiHistoryItem[];
 }
