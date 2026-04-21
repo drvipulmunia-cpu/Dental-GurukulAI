@@ -9,10 +9,11 @@ import { MarkdownMessage } from "@/components/MarkdownMessage";
 import {
   BrainCircuit, Send, Sparkles, User, BookOpen,
   Stethoscope, Lightbulb, Activity, GitCompare, Brain,
-  HelpCircle, ChevronDown, ChevronUp, Zap, LayoutList,
+  HelpCircle, ChevronDown, ChevronUp, Zap, LayoutList, Mic,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Link } from "wouter";
 
 type UserMessage = {
   role: "user";
@@ -268,14 +269,21 @@ export default function AiTutor() {
             </p>
           </div>
         </div>
-        {activeMode !== "standard" && (
-          <button
-            onClick={() => setActiveMode("standard")}
-            className="text-xs px-3 py-1.5 rounded-full bg-violet-100 text-violet-700 font-medium border border-violet-200 hover:bg-violet-200 transition-colors"
-          >
-            {MODE_LABEL[activeMode]} ✕
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {activeMode !== "standard" && (
+            <button
+              onClick={() => setActiveMode("standard")}
+              className="text-xs px-3 py-1.5 rounded-full bg-violet-100 text-violet-700 font-medium border border-violet-200 hover:bg-violet-200 transition-colors"
+            >
+              {MODE_LABEL[activeMode]} ✕
+            </button>
+          )}
+          <Link href="/viva">
+            <button className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-purple-600 text-white font-medium border border-purple-600 hover:bg-purple-700 transition-colors">
+              <Mic className="w-3 h-3" /> Start Viva
+            </button>
+          </Link>
+        </div>
       </header>
 
       <ScrollArea className="flex-1 p-4 bg-gray-50/50" ref={scrollRef}>

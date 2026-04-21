@@ -17,6 +17,7 @@ import Flashcards from "./pages/Flashcards";
 import Tests from "./pages/Tests";
 import MixedQuiz from "./pages/MixedQuiz";
 import AiTutor from "./pages/AiTutor";
+import VivaSession from "./pages/VivaSession";
 import ProgressDashboard from "./pages/Progress";
 import { AppLayout } from "./components/layout/AppLayout";
 
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/flashcards/:subjectSlug/:topicSlug" component={Flashcards} />
       <Route path="/tests" component={Tests} />
       <Route path="/ai-tutor" component={AiTutor} />
+      <Route path="/viva" component={VivaSession} />
       <Route path="/progress" component={ProgressDashboard} />
       
       <Route component={NotFound} />

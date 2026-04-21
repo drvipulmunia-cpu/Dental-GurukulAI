@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Clock, FileText, BrainCircuit, Activity, ChevronRight, Play, BookOpen, Lock } from "lucide-react";
+import { Clock, FileText, BrainCircuit, Activity, ChevronRight, Play, BookOpen, Lock, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isPast } from "date-fns";
 
@@ -105,6 +105,30 @@ export default function Tests() {
                 <h3 className="font-bold text-lg mb-1">Mixed Bag Quiz</h3>
                 <p className="text-sm text-muted-foreground mb-2">Up to 20 randomised questions from all 3 subjects, shuffled each time. 45s timer per question.</p>
                 <Badge variant="secondary" className="bg-violet-100 text-violet-800">Start instantly</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/viva" className="md:col-span-2">
+          <Card className="cursor-pointer transition-all hover:shadow-md hover:border-purple-400 border-purple-200 bg-gradient-to-br from-purple-50 to-violet-50">
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="bg-purple-100 p-3 rounded-xl shrink-0 mt-1">
+                <Mic className="w-6 h-6 text-purple-600" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <h3 className="font-bold text-lg">AI Viva Session</h3>
+                  <Badge className="bg-purple-600 hover:bg-purple-600 text-xs">New</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground mb-2">
+                  An AI examiner asks you 5–10 viva questions one at a time, evaluates each answer, and awards XP based on your accuracy.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="secondary" className="bg-purple-100 text-purple-800">Oral exam simulation</Badge>
+                  <Badge variant="secondary" className="bg-purple-100 text-purple-800">Instant AI feedback</Badge>
+                  <Badge variant="secondary" className="bg-amber-100 text-amber-800">Up to 150 XP</Badge>
+                </div>
               </div>
             </CardContent>
           </Card>

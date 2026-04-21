@@ -69,5 +69,12 @@ The Phase 1 blueprint originally referenced react-router-dom, but `wouter` was c
 ### Tests Module Architecture
 - **Subject-Wise Topic Tests**: Toggle-expand panel in Tests.tsx showing per-topic Pre/Post quiz links
 - **Mixed Bag Quiz**: Standalone route `/quiz/mixed` → `MixedQuiz.tsx` (up to 20 shuffled MCQs from all topics, 45s timer, per-subject score breakdown)
+- **AI Viva Session**: Standalone route `/viva` → `VivaSession.tsx`. AI oral examiner that asks 5/7/10 questions one at a time, evaluates each answer (correct/partial/incorrect), gives feedback, and awards XP (30–150) at end based on accuracy. Entry points: Tests page card and AI Tutor "Start Viva" header button.
 - **Topics Due for Revision**: Auto-surfaced from progress data (shown when revisionDueAt has passed)
 - **Timed Grand Mock**: Placeholder card — marked Coming Soon. Phase 1 dataset has ~240 MCQs total (30 topics × 8 MCQs each). The deferral is intentional: a full mock exam requires NEET MDS scoring rules (negative marking, subject weightings, full 3-hour timed environment), which is a Phase 2 feature scope, not a content count limitation.
+
+### Viva Session API Endpoints
+Three new endpoints in `artifacts/api-server/src/routes/ai.ts`:
+- `POST /api/ai/viva-start` — generates the first viva question for a topic
+- `POST /api/ai/viva-next` — generates subsequent questions (tracks previous ones to avoid repeats, increases difficulty progressively)
+- `POST /api/ai/viva-evaluate` — evaluates student's answer, returns evaluation (`correct`/`partial`/`incorrect`), feedback, and keyPoint
