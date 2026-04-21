@@ -15,14 +15,17 @@ export interface HealthStatus {
 export type AiAskBodyMode = (typeof AiAskBodyMode)[keyof typeof AiAskBodyMode];
 
 export const AiAskBodyMode = {
-  simple: "simple",
   standard: "standard",
-  exam: "exam",
   viva: "viva",
-  mnemonic: "mnemonic",
+  mcq: "mcq",
+  clinic: "clinic",
+  diagram: "diagram",
   revision: "revision",
-  clinical: "clinical",
+  simple: "simple",
+  exam: "exam",
+  mnemonic: "mnemonic",
   compare: "compare",
+  clinical: "clinical",
 } as const;
 
 /**
@@ -65,9 +68,25 @@ export interface AiExplainWrongAnswerBody {
   explanation?: string;
 }
 
+export interface AiQuizPayload {
+  /** Recall quiz question */
+  question?: string;
+  /** Short answer to the recall question */
+  answer?: string;
+}
+
 export interface AiAskResponse {
-  /** The AI-generated text response */
+  /** The AI-generated text response (alias for reply, kept for backward compat) */
   response: string;
+  /** Short interactive reply text (may include markdown) */
+  reply?: string;
+  /** Single follow-up question to continue interaction */
+  follow_up?: string;
+  /** Suggested quick action labels */
+  quick_actions?: string[];
+  /** Optional mnemonic or recall cue */
+  memory_tip?: string;
+  quiz?: AiQuizPayload;
   /** The mode used for the response */
   mode: string;
 }

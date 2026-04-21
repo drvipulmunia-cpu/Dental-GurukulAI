@@ -12,4 +12,5 @@ export * from "./aiAskBodyUserLevel";
 export * from "./aiAskResponse";
 export * from "./aiError";
 export * from "./aiExplainWrongAnswerBody";
+export * from "./aiQuizPayload";
 export * from "./healthStatus";

@@ -5,10 +5,20 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { AiQuizPayload } from "./aiQuizPayload";
 
 export interface AiAskResponse {
-  /** The AI-generated text response */
+  /** The AI-generated text response (alias for reply, kept for backward compat) */
   response: string;
+  /** Short interactive reply text (may include markdown) */
+  reply?: string;
+  /** Single follow-up question to continue interaction */
+  follow_up?: string;
+  /** Suggested quick action labels */
+  quick_actions?: string[];
+  /** Optional mnemonic or recall cue */
+  memory_tip?: string;
+  quiz?: AiQuizPayload;
   /** The mode used for the response */
   mode: string;
 }

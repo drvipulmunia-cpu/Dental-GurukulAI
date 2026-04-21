@@ -103,7 +103,7 @@ components:
           description: Current subject context (optional)
         mode:
           type: string
-          enum: [simple, standard, exam, viva, mnemonic, revision, clinical, compare]
+          enum: [standard, viva, mcq, clinic, diagram, revision, simple, exam, mnemonic, compare, clinical]
           description: AI response mode
         userLevel:
           type: string
@@ -139,12 +139,38 @@ components:
         - selectedOption
         - correctOption
 
+    AiQuizPayload:
+      type: object
+      properties:
+        question:
+          type: string
+          description: Recall quiz question
+        answer:
+          type: string
+          description: Short answer to the recall question
+
     AiAskResponse:
       type: object
       properties:
         response:
           type: string
-          description: The AI-generated text response
+          description: The AI-generated text response (alias for reply, kept for backward compat)
+        reply:
+          type: string
+          description: Short interactive reply text (may include markdown)
+        follow_up:
+          type: string
+          description: Single follow-up question to continue interaction
+        quick_actions:
+          type: array
+          items:
+            type: string
+          description: Suggested quick action labels
+        memory_tip:
+          type: string
+          description: Optional mnemonic or recall cue
+        quiz:
+          $ref: "#/components/schemas/AiQuizPayload"
         mode:
           type: string
           description: The mode used for the response

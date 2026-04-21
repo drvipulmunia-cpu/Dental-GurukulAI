@@ -28,14 +28,17 @@ export const AiAskBody = zod.object({
     .describe("Current subject context (optional)"),
   mode: zod
     .enum([
-      "simple",
       "standard",
-      "exam",
       "viva",
-      "mnemonic",
+      "mcq",
+      "clinic",
+      "diagram",
       "revision",
-      "clinical",
+      "simple",
+      "exam",
+      "mnemonic",
       "compare",
+      "clinical",
     ])
     .describe("AI response mode"),
   userLevel: zod
@@ -49,7 +52,36 @@ export const AiAskBody = zod.object({
 });
 
 export const AiAskResponse = zod.object({
-  response: zod.string().describe("The AI-generated text response"),
+  response: zod
+    .string()
+    .describe(
+      "The AI-generated text response (alias for reply, kept for backward compat)",
+    ),
+  reply: zod
+    .string()
+    .optional()
+    .describe("Short interactive reply text (may include markdown)"),
+  follow_up: zod
+    .string()
+    .optional()
+    .describe("Single follow-up question to continue interaction"),
+  quick_actions: zod
+    .array(zod.string())
+    .optional()
+    .describe("Suggested quick action labels"),
+  memory_tip: zod
+    .string()
+    .optional()
+    .describe("Optional mnemonic or recall cue"),
+  quiz: zod
+    .object({
+      question: zod.string().optional().describe("Recall quiz question"),
+      answer: zod
+        .string()
+        .optional()
+        .describe("Short answer to the recall question"),
+    })
+    .optional(),
   mode: zod.string().describe("The mode used for the response"),
 });
 
@@ -71,6 +103,35 @@ export const AiExplainWrongAnswerBody = zod.object({
 });
 
 export const AiExplainWrongAnswerResponse = zod.object({
-  response: zod.string().describe("The AI-generated text response"),
+  response: zod
+    .string()
+    .describe(
+      "The AI-generated text response (alias for reply, kept for backward compat)",
+    ),
+  reply: zod
+    .string()
+    .optional()
+    .describe("Short interactive reply text (may include markdown)"),
+  follow_up: zod
+    .string()
+    .optional()
+    .describe("Single follow-up question to continue interaction"),
+  quick_actions: zod
+    .array(zod.string())
+    .optional()
+    .describe("Suggested quick action labels"),
+  memory_tip: zod
+    .string()
+    .optional()
+    .describe("Optional mnemonic or recall cue"),
+  quiz: zod
+    .object({
+      question: zod.string().optional().describe("Recall quiz question"),
+      answer: zod
+        .string()
+        .optional()
+        .describe("Short answer to the recall question"),
+    })
+    .optional(),
   mode: zod.string().describe("The mode used for the response"),
 });

@@ -12,12 +12,15 @@
 export type AiAskBodyMode = (typeof AiAskBodyMode)[keyof typeof AiAskBodyMode];
 
 export const AiAskBodyMode = {
-  simple: "simple",
   standard: "standard",
-  exam: "exam",
   viva: "viva",
-  mnemonic: "mnemonic",
+  mcq: "mcq",
+  clinic: "clinic",
+  diagram: "diagram",
   revision: "revision",
-  clinical: "clinical",
+  simple: "simple",
+  exam: "exam",
+  mnemonic: "mnemonic",
   compare: "compare",
+  clinical: "clinical",
 } as const;
