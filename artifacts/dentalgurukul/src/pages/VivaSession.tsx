@@ -276,6 +276,15 @@ export default function VivaSession() {
                 </div>
               </div>
 
+              {initialTopic && (
+                <div className="flex items-center gap-2 px-4 py-2.5 bg-violet-50 border border-violet-200 rounded-xl">
+                  <BookOpen className="w-4 h-4 text-violet-600 shrink-0" />
+                  <span className="text-sm font-medium text-violet-700">
+                    Pre-filled from: <span className="font-semibold">{initialTopic}</span>
+                  </span>
+                </div>
+              )}
+
               <div className="bg-white rounded-2xl border border-border p-5 space-y-4">
                 <h3 className="font-semibold text-base">Configure Your Session</h3>
 
