@@ -24,6 +24,7 @@ import {
   Zap,
   Target,
   Sparkles,
+  X,
 } from "lucide-react";
 
 type Phase = "setup" | "active" | "reviewing" | "complete";
@@ -86,6 +87,7 @@ export default function VivaSession() {
   const initialSubject = searchParams.get("subject") ?? "";
 
   const [phase, setPhase] = useState<Phase>("setup");
+  const [preFillDismissed, setPreFillDismissed] = useState(false);
   const [topic, setTopic] = useState(initialTopic);
   const [subject, setSubject] = useState(initialSubject);
   const [totalQuestions, setTotalQuestions] = useState(5);
@@ -276,12 +278,23 @@ export default function VivaSession() {
                 </div>
               </div>
 
-              {initialTopic && (
+              {initialTopic && !preFillDismissed && (
                 <div className="flex items-center gap-2 px-4 py-2.5 bg-violet-50 border border-violet-200 rounded-xl">
                   <BookOpen className="w-4 h-4 text-violet-600 shrink-0" />
-                  <span className="text-sm font-medium text-violet-700">
+                  <span className="text-sm font-medium text-violet-700 flex-1">
                     Pre-filled from: <span className="font-semibold">{initialTopic}</span>
                   </span>
+                  <button
+                    type="button"
+                    aria-label="Clear pre-filled topic"
+                    onClick={() => {
+                      setTopic("");
+                      setPreFillDismissed(true);
+                    }}
+                    className="ml-1 text-violet-400 hover:text-violet-700 transition-colors rounded-full focus:outline-none focus:ring-2 focus:ring-violet-400"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
               )}
 
