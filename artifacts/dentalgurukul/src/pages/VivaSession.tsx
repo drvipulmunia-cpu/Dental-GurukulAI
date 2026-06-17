@@ -85,12 +85,13 @@ export default function VivaSession() {
   const searchParams = new URLSearchParams(window.location.search);
   const initialTopic = searchParams.get("topic") ?? "";
   const initialSubject = searchParams.get("subject") ?? "";
+  const initialQuestions = Number(searchParams.get("questions")) || 5;
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [preFillDismissed, setPreFillDismissed] = useState(false);
   const [topic, setTopic] = useState(initialTopic);
   const [subject, setSubject] = useState(initialSubject);
-  const [totalQuestions, setTotalQuestions] = useState(5);
+  const [totalQuestions, setTotalQuestions] = useState(initialQuestions);
   const [currentAnswer, setCurrentAnswer] = useState("");
   const [currentQuestion, setCurrentQuestion] = useState("");
   const [questionNumber, setQuestionNumber] = useState(0);
