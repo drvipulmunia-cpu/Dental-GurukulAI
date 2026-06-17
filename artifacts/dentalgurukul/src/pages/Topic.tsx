@@ -6,7 +6,7 @@ import { useAiAsk } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube, MessageCircle } from "lucide-react";
+import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube, MessageCircle, Mic } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 export default function Topic() {
@@ -155,6 +155,15 @@ export default function Topic() {
                 <Link href={`/ai-tutor?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}`}>
                   <Button className="w-full sm:w-auto flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white">
                     <MessageCircle className="w-4 h-4" /> Ask AI Mentor
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="flex-1 min-w-[150px] border-l border-border pl-4">
+                <p className="text-sm font-medium mb-2">Oral Exam Practice</p>
+                <Link href={`/viva?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}`}>
+                  <Button className="w-full sm:w-auto flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white">
+                    <Mic className="w-4 h-4" /> Start Viva
                   </Button>
                 </Link>
               </div>
