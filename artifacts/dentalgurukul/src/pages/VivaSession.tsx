@@ -78,7 +78,7 @@ async function callVivaApi(endpoint: string, body: object): Promise<unknown> {
 }
 
 export default function VivaSession() {
-  const { addXp, xp } = useProgress();
+  const { addXp, xp, saveVivaSession } = useProgress();
   const { user } = useUser();
 
   const [phase, setPhase] = useState<Phase>("setup");
@@ -190,6 +190,17 @@ export default function VivaSession() {
 
     addXp(xpEarned);
     setXpAwarded(xpEarned);
+
+    saveVivaSession({
+      topic: topic.trim(),
+      subject: subject || "",
+      accuracy,
+      totalScore,
+      totalQuestions,
+      xpEarned,
+      records,
+    });
+
     setPhase("complete");
   };
 

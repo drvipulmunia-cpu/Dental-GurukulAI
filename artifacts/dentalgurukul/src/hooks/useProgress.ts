@@ -3,6 +3,27 @@ import { subjectsData } from '@/data/subjects';
 
 type MasteryLevel = 'weak' | 'developing' | 'good' | 'mastered';
 
+export interface VivaQARecord {
+  question: string;
+  answer: string;
+  evaluation: 'correct' | 'partial' | 'incorrect';
+  feedback: string;
+  keyPoint: string;
+  score: number;
+}
+
+export interface VivaHistoryEntry {
+  id: string;
+  topic: string;
+  subject: string;
+  date: string;
+  accuracy: number;
+  totalScore: number;
+  totalQuestions: number;
+  xpEarned: number;
+  records: VivaQARecord[];
+}
+
 export interface TopicProgress {
   preScore: number | null;
   postScore: number | null;
@@ -41,6 +62,7 @@ export function useProgress() {
   const [xp, setXpState] = useState(0);
   const [streak, setStreakState] = useState(0);
   const [flashcardQueues, setFlashcardQueues] = useState<FlashcardQueue>({});
+  const [vivaHistory, setVivaHistoryState] = useState<VivaHistoryEntry[]>([]);
 
   useEffect(() => {
     try {
@@ -80,6 +102,9 @@ export function useProgress() {
 
       const storedQueues = localStorage.getItem('dg_flashcard_queues');
       if (storedQueues) setFlashcardQueues(JSON.parse(storedQueues));
+
+      const storedVivaHistory = localStorage.getItem('dg_viva_history');
+      if (storedVivaHistory) setVivaHistoryState(JSON.parse(storedVivaHistory));
 
     } catch (e) {
       console.error('Failed to load progress from localStorage', e);
@@ -204,6 +229,17 @@ export function useProgress() {
     return q.dueCardIndices;
   };
 
+  const saveVivaSession = (entry: Omit<VivaHistoryEntry, 'id' | 'date'>) => {
+    const newEntry: VivaHistoryEntry = {
+      ...entry,
+      id: `viva_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      date: new Date().toISOString(),
+    };
+    const updated = [newEntry, ...vivaHistory].slice(0, 50);
+    setVivaHistoryState(updated);
+    localStorage.setItem('dg_viva_history', JSON.stringify(updated));
+  };
+
   const getTopicSubjectMap = (): Record<string, string> => {
     const map: Record<string, string> = {};
     subjectsData.forEach(s => {
@@ -250,6 +286,7 @@ export function useProgress() {
     xp,
     streak,
     flashcardQueues,
+    vivaHistory,
     getTopicProgress,
     setTopicProgress,
     getMasteryLevel,
@@ -264,5 +301,6 @@ export function useProgress() {
     updateFlashcardQueue,
     getFlashcardQueue,
     getBadges,
+    saveVivaSession,
   };
 }
