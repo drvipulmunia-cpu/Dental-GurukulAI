@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { useAiChatHistory } from "@/hooks/useAiChatHistory";
 import type { AiMessage } from "@/hooks/useAiChatHistory";
 
@@ -168,11 +168,42 @@ function AiBubble({
 
 export default function AiTutor() {
   const { user } = useUser();
-  const { messages, addMessage, currentTopic, setCurrentTopic, clearHistory } = useAiChatHistory();
+  const search = useSearch();
+  const { messages, addMessage, currentTopic, setCurrentTopic, clearHistory, primeWithTopic } = useAiChatHistory();
   const [input, setInput] = useState("");
   const [activeMode, setActiveMode] = useState<AiAskBodyMode>("standard");
   const scrollRef = useRef<HTMLDivElement>(null);
   const askMutation = useAiAsk();
+
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const topicParam = params.get("topic");
+    const subjectParam = params.get("subject");
+    if (topicParam && topicParam !== currentTopic) {
+      primeWithTopic(topicParam);
+      askMutation.mutate(
+        {
+          data: {
+            question: `Give me a concise opening overview of ${topicParam} — key concepts, clinical importance, and what I should focus on.`,
+            mode: "standard",
+            topic: topicParam,
+            subject: subjectParam || (user?.examGoal
+              ? `Student context: ${user.year || "BDS"} student preparing for ${user.examGoal}`
+              : undefined),
+          },
+        },
+        {
+          onSuccess: (data) => {
+            addMessage({
+              role: "ai",
+              content: data.reply ?? data.response,
+              structured: data,
+            });
+          },
+        }
+      );
+    }
+  }, [search]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -249,9 +280,15 @@ export default function AiTutor() {
           </div>
           <div>
             <h1 className="font-bold text-lg leading-tight">AI Mentor</h1>
-            <p className="text-xs text-green-600 font-medium flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Online
-            </p>
+            {currentTopic ? (
+              <p className="text-xs text-violet-600 font-medium truncate max-w-[160px]">
+                📖 {currentTopic}
+              </p>
+            ) : (
+              <p className="text-xs text-green-600 font-medium flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> Online
+              </p>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-2">

@@ -6,7 +6,7 @@ import { useAiAsk } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube } from "lucide-react";
+import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 export default function Topic() {
@@ -146,6 +146,15 @@ export default function Topic() {
                 <Link href={`/flashcards/${subject.slug}/${topic.slug}`}>
                   <Button variant="outline" className="w-full sm:w-auto flex items-center gap-2">
                     <FileText className="w-4 h-4" /> Flashcards
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="flex-1 min-w-[150px] border-l border-border pl-4">
+                <p className="text-sm font-medium mb-2">AI Study Session</p>
+                <Link href={`/ai-tutor?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}`}>
+                  <Button className="w-full sm:w-auto flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white">
+                    <MessageCircle className="w-4 h-4" /> Ask AI Mentor
                   </Button>
                 </Link>
               </div>

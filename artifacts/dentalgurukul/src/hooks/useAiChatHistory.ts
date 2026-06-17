@@ -23,6 +23,13 @@ const WELCOME_MESSAGE: ChatMessage = {
     "Hello! I am your **DentalGurukul AI Mentor**.\n\nWhat topic would you like to explore today? I can help with any dental subject — just ask a question or pick a mode below.",
 };
 
+function topicWelcome(topic: string): ChatMessage {
+  return {
+    role: "ai",
+    content: `Hello! Let's talk about **${topic}**.\n\nI'm ready to help you master this topic. Ask me anything, pick a study mode below, or I can start with a quick overview.`,
+  };
+}
+
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -68,6 +75,14 @@ export function useAiChatHistory() {
     saveToStorage(TOPIC_KEY, "");
   }, []);
 
+  const primeWithTopic = useCallback((topic: string) => {
+    const fresh = [topicWelcome(topic)];
+    setMessages(fresh);
+    setCurrentTopicState(topic);
+    saveToStorage(STORAGE_KEY, fresh);
+    saveToStorage(TOPIC_KEY, topic);
+  }, []);
+
   return {
     messages,
     setMessages,
@@ -75,5 +90,6 @@ export function useAiChatHistory() {
     setCurrentTopic,
     addMessage,
     clearHistory,
+    primeWithTopic,
   };
 }
