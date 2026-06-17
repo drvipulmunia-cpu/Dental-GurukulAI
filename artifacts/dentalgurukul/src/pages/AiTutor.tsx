@@ -1,32 +1,21 @@
 import { useState, useEffect, useRef } from "react";
 import { useAiAsk } from "@workspace/api-client-react";
-import type { AiAskBodyMode, AiAskResponse } from "@workspace/api-client-react";
+import type { AiAskBodyMode } from "@workspace/api-client-react";
 import { useUser } from "@/context/UserContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MarkdownMessage } from "@/components/MarkdownMessage";
 import {
-  BrainCircuit, Send, Sparkles, User, BookOpen,
+  BrainCircuit, Send, Sparkles, User,
   Stethoscope, Lightbulb, Activity, GitCompare, Brain,
-  HelpCircle, ChevronDown, ChevronUp, Zap, LayoutList, Mic,
+  HelpCircle, ChevronDown, ChevronUp, Zap, LayoutList, Mic, Trash2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Link } from "wouter";
-
-type UserMessage = {
-  role: "user";
-  content: string;
-};
-
-type AiMessage = {
-  role: "ai";
-  content: string;
-  structured?: AiAskResponse;
-};
-
-type Message = UserMessage | AiMessage;
+import { useAiChatHistory } from "@/hooks/useAiChatHistory";
+import type { AiMessage } from "@/hooks/useAiChatHistory";
 
 type QuickAction = {
   id: AiAskBodyMode;
@@ -179,14 +168,8 @@ function AiBubble({
 
 export default function AiTutor() {
   const { user } = useUser();
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "ai",
-      content: "Hello! I am your **DentalGurukul AI Mentor**.\n\nWhat topic would you like to explore today? I can help with any dental subject — just ask a question or pick a mode below.",
-    },
-  ]);
+  const { messages, addMessage, currentTopic, setCurrentTopic, clearHistory } = useAiChatHistory();
   const [input, setInput] = useState("");
-  const [currentTopic, setCurrentTopic] = useState<string>("");
   const [activeMode, setActiveMode] = useState<AiAskBodyMode>("standard");
   const scrollRef = useRef<HTMLDivElement>(null);
   const askMutation = useAiAsk();
@@ -216,7 +199,7 @@ export default function AiTutor() {
         content: m.content,
       }));
 
-    setMessages((prev) => [...prev, { role: "user", content: displayMsg }]);
+    addMessage({ role: "user", content: displayMsg });
     setInput("");
 
     askMutation.mutate(
@@ -233,14 +216,11 @@ export default function AiTutor() {
       },
       {
         onSuccess: (data) => {
-          setMessages((prev) => [
-            ...prev,
-            {
-              role: "ai",
-              content: data.reply ?? data.response,
-              structured: data,
-            },
-          ]);
+          addMessage({
+            role: "ai",
+            content: data.reply ?? data.response,
+            structured: data,
+          });
         },
       }
     );
@@ -253,6 +233,11 @@ export default function AiTutor() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sendMessage(input);
+  };
+
+  const handleClearHistory = () => {
+    clearHistory();
+    setActiveMode("standard");
   };
 
   return (
@@ -278,6 +263,14 @@ export default function AiTutor() {
               {MODE_LABEL[activeMode]} ✕
             </button>
           )}
+          <button
+            onClick={handleClearHistory}
+            title="Clear conversation"
+            className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors font-medium"
+          >
+            <Trash2 className="w-3 h-3" />
+            Clear
+          </button>
           <Link href="/viva">
             <button className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-purple-600 text-white font-medium border border-purple-600 hover:bg-purple-700 transition-colors">
               <Mic className="w-3 h-3" /> Start Viva
