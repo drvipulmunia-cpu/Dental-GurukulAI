@@ -1,3 +1,7 @@
+import { dentalMaterialsSubject } from './dental-materials';
+import { conservativeDentistrySubject } from './conservative-dentistry';
+import { endodonticsSubject } from './endodontics';
+
 export interface MCQ {
   id: string;
   question: string;
@@ -2223,7 +2227,10 @@ Risk: 40x increased risk of <strong>MALT lymphoma</strong>.</p>
         ]
       }
     ]
-  }
+  },
+  dentalMaterialsSubject,
+  conservativeDentistrySubject,
+  endodonticsSubject,
 ];
 
 export const getAllTopics = () => {
