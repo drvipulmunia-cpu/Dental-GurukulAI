@@ -310,6 +310,13 @@ export default function Topic() {
                     </details>
                   ))}
                 </div>
+                <div className="flex justify-center pt-2">
+                  <Link href={`/viva?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}`}>
+                    <Button className="gap-2">
+                      <PlayCircle className="w-4 h-4" /> Start Viva on this topic
+                    </Button>
+                  </Link>
+                </div>
               </section>
             )}
           </div>
