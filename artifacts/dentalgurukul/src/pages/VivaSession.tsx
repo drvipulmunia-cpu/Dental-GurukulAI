@@ -87,9 +87,14 @@ export default function VivaSession() {
   const initialSubject = searchParams.get("subject") ?? "";
   const initialQuestions = Number(searchParams.get("questions")) || 5;
 
+  const LAST_VIVA_TOPIC_KEY = "lastVivaTopic";
+  const savedTopic = !initialTopic ? (localStorage.getItem(LAST_VIVA_TOPIC_KEY) ?? "") : "";
+  const preFillTopic = initialTopic || savedTopic;
+  const preFillFrom: "query" | "local" | "" = initialTopic ? "query" : savedTopic ? "local" : "";
+
   const [phase, setPhase] = useState<Phase>("setup");
   const [preFillDismissed, setPreFillDismissed] = useState(false);
-  const [topic, setTopic] = useState(initialTopic);
+  const [topic, setTopic] = useState(preFillTopic);
   const [subject, setSubject] = useState(initialSubject);
   const [totalQuestions, setTotalQuestions] = useState(initialQuestions);
   const [currentAnswer, setCurrentAnswer] = useState("");
@@ -208,6 +213,10 @@ export default function VivaSession() {
       records,
     });
 
+    if (topic.trim()) {
+      localStorage.setItem(LAST_VIVA_TOPIC_KEY, topic.trim());
+    }
+
     setPhase("complete");
   };
 
@@ -279,11 +288,12 @@ export default function VivaSession() {
                 </div>
               </div>
 
-              {initialTopic && !preFillDismissed && (
+              {preFillFrom && !preFillDismissed && (
                 <div className="flex items-center gap-2 px-4 py-2.5 bg-violet-50 border border-violet-200 rounded-xl">
                   <BookOpen className="w-4 h-4 text-violet-600 shrink-0" />
                   <span className="text-sm font-medium text-violet-700 flex-1">
-                    Pre-filled from: <span className="font-semibold">{initialTopic}</span>
+                    {preFillFrom === "local" ? "Last practised: " : "Pre-filled from: "}
+                    <span className="font-semibold">{preFillTopic}</span>
                   </span>
                   <button
                     type="button"
@@ -291,6 +301,9 @@ export default function VivaSession() {
                     onClick={() => {
                       setTopic("");
                       setPreFillDismissed(true);
+                      if (preFillFrom === "local") {
+                        localStorage.removeItem(LAST_VIVA_TOPIC_KEY);
+                      }
                     }}
                     className="ml-1 text-violet-400 hover:text-violet-700 transition-colors rounded-full focus:outline-none focus:ring-2 focus:ring-violet-400"
                   >
