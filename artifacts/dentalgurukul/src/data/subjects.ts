@@ -1,6 +1,7 @@
 import { dentalMaterialsSubject } from './dental-materials';
 import { conservativeDentistrySubject } from './conservative-dentistry';
 import { endodonticsSubject } from './endodontics';
+import { dahMCQBank } from './da-dh-mcqs';
 
 export interface MCQ {
   id: string;
@@ -2232,6 +2233,17 @@ Risk: 40x increased risk of <strong>MALT lymphoma</strong>.</p>
   conservativeDentistrySubject,
   endodonticsSubject,
 ];
+
+subjectsData.forEach(subject => {
+  subject.units.forEach(unit => {
+    unit.topics.forEach(topic => {
+      const extra = dahMCQBank[topic.slug];
+      if (extra && extra.length > 0) {
+        topic.postTestQuestions = [...topic.postTestQuestions, ...extra];
+      }
+    });
+  });
+});
 
 export const getAllTopics = () => {
   return subjectsData.flatMap(s =>
