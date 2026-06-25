@@ -368,6 +368,22 @@ export default function Topic() {
                   <div className="rounded-xl border border-amber-100 bg-amber-50 p-3 text-sm text-amber-800">
                     The AI examiner will ask you <strong>{selectedQuestionCount} questions</strong> on this topic and give real-time feedback after each answer.
                   </div>
+
+                  {topic.vivaQuestions && topic.vivaQuestions.length > 0 && (
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Sample questions
+                      </p>
+                      <ol className="space-y-2">
+                        {topic.vivaQuestions.slice(0, 3).map((vq, idx) => (
+                          <li key={idx} className="flex gap-2.5 rounded-lg border border-border bg-muted/40 px-3 py-2.5 text-sm text-foreground">
+                            <span className="shrink-0 font-semibold text-primary">{idx + 1}.</span>
+                            <span>{vq.q}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex gap-3 pt-1">
