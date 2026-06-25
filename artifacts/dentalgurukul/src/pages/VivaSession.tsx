@@ -86,6 +86,7 @@ export default function VivaSession() {
   const initialTopic = searchParams.get("topic") ?? "";
   const initialSubject = searchParams.get("subject") ?? "";
   const initialQuestions = Number(searchParams.get("questions")) || 5;
+  const autostart = searchParams.get("autostart") === "true";
 
   const LAST_VIVA_TOPIC_KEY = "lastVivaTopic";
   const savedTopic = !initialTopic ? (localStorage.getItem(LAST_VIVA_TOPIC_KEY) ?? "") : "";
@@ -236,6 +237,13 @@ export default function VivaSession() {
       setTimeout(() => answerRef.current?.focus(), 100);
     }
   }, [phase, questionNumber]);
+
+  useEffect(() => {
+    if (autostart && topic.trim()) {
+      startSession();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalScore = records.reduce((sum, r) => sum + r.score, 0);
   const accuracy = records.length > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;

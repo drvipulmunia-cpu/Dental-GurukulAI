@@ -378,7 +378,7 @@ export default function Topic() {
                     className="flex-1 gap-2"
                     onClick={() => {
                       setVivaPreviewOpen(false);
-                      navigate(`/viva?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}&questions=${selectedQuestionCount}`);
+                      navigate(`/viva?topic=${encodeURIComponent(topic.title)}&subject=${encodeURIComponent(topic.subjectTitle)}&questions=${selectedQuestionCount}&autostart=true`);
                     }}
                   >
                     <PlayCircle className="w-4 h-4" /> Begin
