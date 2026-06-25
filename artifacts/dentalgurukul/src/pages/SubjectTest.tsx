@@ -8,10 +8,15 @@ import {
   ArrowLeft, CheckCircle2, XCircle, ChevronRight, Trophy,
   Clock, BarChart3, RotateCcw, Flame, Target, BookOpen,
 } from 'lucide-react';
-import { subjectMCQBanks, getBankMCQsByDifficulty, getMCQCounts, type BankMCQ, type Difficulty, type SubjectBank } from '@/data/subject-mcq-bank';
+import {
+  subjectMCQBanks, getBankMCQsByDifficulty, getMCQCounts,
+  chapterMCQBanks, getChapterMCQsByDifficulty, getChapterCounts,
+  type BankMCQ, type Difficulty, type SubjectBank,
+} from '@/data/subject-mcq-bank';
 import { useProgress } from '@/hooks/useProgress';
 
 type Phase = 'select-subject' | 'select-options' | 'test' | 'results';
+type Mode = 'subject' | 'chapter';
 
 const DIFFICULTY_CONFIG: Record<Difficulty | 'all', { label: string; color: string; bg: string; desc: string }> = {
   easy:   { label: 'Easy',   color: 'text-green-600',  bg: 'bg-green-50 border-green-200',   desc: 'Direct recall — basic definitions & facts' },
@@ -33,6 +38,7 @@ function shuffle<T>(arr: T[]): T[] {
 
 export default function SubjectTest() {
   const { addXp } = useProgress();
+  const [mode, setMode] = useState<Mode>('subject');
   const [phase, setPhase] = useState<Phase>('select-subject');
   const [selectedBank, setSelectedBank] = useState<SubjectBank | null>(null);
   const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all');
@@ -57,9 +63,13 @@ export default function SubjectTest() {
     }
   }, [timeLeft, timerActive, phase]);
 
+  const activeBanks = mode === 'subject' ? subjectMCQBanks : chapterMCQBanks;
+  const getCountsFn = mode === 'subject' ? getMCQCounts : getChapterCounts;
+  const getMCQsFn = mode === 'subject' ? getBankMCQsByDifficulty : getChapterMCQsByDifficulty;
+
   const startTest = useCallback(() => {
     if (!selectedBank) return;
-    const pool = getBankMCQsByDifficulty(selectedBank.slug, difficulty);
+    const pool = getMCQsFn(selectedBank.slug, difficulty);
     const picked = shuffle(pool).slice(0, Math.min(questionCount, pool.length));
     setQuestions(picked);
     setAnswers(new Array(picked.length).fill(null));
@@ -69,7 +79,7 @@ export default function SubjectTest() {
     setTimeLeft(picked.length * 60);
     setTimerActive(true);
     setPhase('test');
-  }, [selectedBank, difficulty, questionCount]);
+  }, [selectedBank, difficulty, questionCount, getMCQsFn]);
 
   const handleAnswer = (idx: number) => {
     if (selected !== null) return;
@@ -117,7 +127,7 @@ export default function SubjectTest() {
 
   if (phase === 'select-subject') {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+      <div className="max-w-3xl mx-auto px-4 py-6 space-y-5">
         <div className="flex items-center gap-3">
           <Link href="/home">
             <button className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
@@ -125,14 +135,26 @@ export default function SubjectTest() {
             </button>
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Subject-wise MCQ Test</h1>
-            <p className="text-sm text-muted-foreground">Pick a subject, choose difficulty, start testing</p>
+            <h1 className="text-xl font-bold text-gray-900">MCQ Test</h1>
+            <p className="text-sm text-muted-foreground">Pick a bank, choose difficulty, start testing</p>
           </div>
         </div>
 
-        <div className="grid gap-4">
-          {subjectMCQBanks.map(bank => {
-            const counts = getMCQCounts(bank.slug);
+        <div className="flex gap-1 p-1 bg-gray-100 rounded-xl w-fit">
+          {(['subject', 'chapter'] as const).map(m => (
+            <button
+              key={m}
+              onClick={() => { setMode(m); setSelectedBank(null); }}
+              className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-all ${mode === m ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              {m === 'subject' ? '📚 By Subject' : '📄 By Chapter (DA-DH)'}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid gap-3">
+          {activeBanks.map(bank => {
+            const counts = getCountsFn(bank.slug);
             return (
               <button
                 key={bank.slug}
@@ -171,7 +193,7 @@ export default function SubjectTest() {
   }
 
   if (phase === 'select-options' && selectedBank) {
-    const counts = getMCQCounts(selectedBank.slug);
+    const counts = getCountsFn(selectedBank.slug);
     const available = counts[difficulty];
     const maxQ = Math.min(available, 30);
 
