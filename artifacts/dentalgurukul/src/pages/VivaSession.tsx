@@ -27,7 +27,7 @@ import {
   X,
 } from "lucide-react";
 
-type Phase = "setup" | "active" | "reviewing" | "complete";
+type Phase = "setup" | "loading" | "active" | "reviewing" | "complete";
 
 interface QARecord {
   question: string;
@@ -93,7 +93,9 @@ export default function VivaSession() {
   const preFillTopic = initialTopic || savedTopic;
   const preFillFrom: "query" | "local" | "" = initialTopic ? "query" : savedTopic ? "local" : "";
 
-  const [phase, setPhase] = useState<Phase>("setup");
+  const [phase, setPhase] = useState<Phase>(
+    autostart && (initialTopic || savedTopic) ? "loading" : "setup"
+  );
   const [preFillDismissed, setPreFillDismissed] = useState(false);
   const [topic, setTopic] = useState(preFillTopic);
   const [subject, setSubject] = useState(initialSubject);
@@ -126,6 +128,7 @@ export default function VivaSession() {
       setQuestionNumber(1);
       setPhase("active");
     } catch {
+      setPhase("setup");
       alert("Failed to start session. Please try again.");
     } finally {
       setIsLoading(false);
@@ -264,6 +267,27 @@ export default function VivaSession() {
         </div>
 
         <AnimatePresence mode="wait">
+          {phase === "loading" && (
+            <motion.div
+              key="loading"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              className="flex flex-col items-center justify-center py-24 gap-6"
+            >
+              <div className="bg-gradient-to-br from-violet-600 to-purple-700 p-5 rounded-2xl shadow-lg">
+                <Sparkles className="w-10 h-10 text-white animate-spin" />
+              </div>
+              <div className="text-center space-y-2">
+                <p className="text-xl font-semibold text-foreground">Preparing your viva…</p>
+                <p className="text-sm text-muted-foreground">
+                  Your AI examiner is generating the first question on{" "}
+                  <span className="font-medium text-violet-700">{topic}</span>
+                </p>
+              </div>
+            </motion.div>
+          )}
+
           {phase === "setup" && (
             <motion.div
               key="setup"
