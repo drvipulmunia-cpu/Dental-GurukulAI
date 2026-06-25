@@ -11,7 +11,7 @@ import { MarkdownMessage } from "@/components/MarkdownMessage";
 import {
   Flame, Star, BrainCircuit, ChevronRight, Sparkles, Mic,
   BookOpen, Activity, Target, ArrowRight, Play, Clock,
-  CheckCircle2, AlertCircle, Zap,
+  CheckCircle2, AlertCircle, Zap, ClipboardList,
 } from "lucide-react";
 import { isPast } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -91,6 +91,15 @@ export default function Home() {
       bg: "bg-amber-50 border-amber-200",
       label: "Mixed Quiz",
       desc: "20 random MCQs — 45s timer",
+    },
+    {
+      href: "/subject-test",
+      icon: ClipboardList,
+      color: "from-rose-500 to-pink-600",
+      bg: "bg-rose-50 border-rose-200",
+      label: "Subject Tests",
+      desc: "MCQs by subject & difficulty level",
+      badge: "New",
     },
     {
       href: "/subjects",

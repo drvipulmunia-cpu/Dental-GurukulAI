@@ -19,6 +19,7 @@ import MixedQuiz from "./pages/MixedQuiz";
 import AiTutor from "./pages/AiTutor";
 import VivaSession from "./pages/VivaSession";
 import ProgressDashboard from "./pages/Progress";
+import SubjectTest from "./pages/SubjectTest";
 import { AppLayout } from "./components/layout/AppLayout";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/ai-tutor" component={AiTutor} />
       <Route path="/viva" component={VivaSession} />
       <Route path="/progress" component={ProgressDashboard} />
+      <Route path="/subject-test" component={SubjectTest} />
       
       <Route component={NotFound} />
     </Switch>
