@@ -106,6 +106,7 @@ export default function VivaSession() {
   const [records, setRecords] = useState<QARecord[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [xpAwarded, setXpAwarded] = useState(0);
+  const [startError, setStartError] = useState<string | null>(null);
 
   const answerRef = useRef<HTMLTextAreaElement>(null);
 
@@ -118,6 +119,7 @@ export default function VivaSession() {
   const startSession = async () => {
     if (!topic.trim()) return;
     setIsLoading(true);
+    setStartError(null);
     try {
       const data = (await callVivaApi("viva-start", {
         topic: topic.trim(),
@@ -129,7 +131,7 @@ export default function VivaSession() {
       setPhase("active");
     } catch {
       setPhase("setup");
-      alert("Failed to start session. Please try again.");
+      setStartError("Couldn't connect to the AI examiner. Check your connection and try again.");
     } finally {
       setIsLoading(false);
     }
@@ -391,7 +393,7 @@ export default function VivaSession() {
                   <label className="text-sm font-medium text-foreground">Topic to be examined on</label>
                   <Input
                     value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
+                    onChange={(e) => { setTopic(e.target.value); setStartError(null); }}
                     placeholder="e.g. Dental Pulp, Enamel Structure, Caries..."
                     className="h-11"
                     list="topic-suggestions"
@@ -443,6 +445,23 @@ export default function VivaSession() {
                     ))}
                   </div>
                 </div>
+
+                {startError && (
+                  <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                    <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-red-700">{startError}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { setStartError(null); startSession(); }}
+                      disabled={!topic.trim() || isLoading}
+                      className="shrink-0 text-xs font-semibold text-red-600 hover:text-red-800 underline disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      Try again
+                    </button>
+                  </div>
+                )}
 
                 <Button
                   onClick={startSession}
