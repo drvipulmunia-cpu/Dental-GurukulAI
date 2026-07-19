@@ -20,6 +20,7 @@ import AiTutor from "./pages/AiTutor";
 import VivaSession from "./pages/VivaSession";
 import ProgressDashboard from "./pages/Progress";
 import SubjectTest from "./pages/SubjectTest";
+import NeetMDS from "./pages/NeetMDS";
 import { AppLayout } from "./components/layout/AppLayout";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ function Router() {
       <Route path="/viva" component={VivaSession} />
       <Route path="/progress" component={ProgressDashboard} />
       <Route path="/subject-test" component={SubjectTest} />
+      <Route path="/neet-mds" component={NeetMDS} />
       
       <Route component={NotFound} />
     </Switch>

@@ -1,14 +1,15 @@
 import { Link, useLocation } from "wouter";
-import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, ClipboardList, Flame, Star, Mic } from "lucide-react";
+import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, Flame, Star, Mic, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/context/UserContext";
 import { useProgress } from "@/hooks/useProgress";
 import { Progress } from "@/components/ui/progress";
 
-const navItems = [
+const navItems: { href: string; icon: React.ElementType; label: string; badge?: string }[] = [
   { href: "/home", icon: Home, label: "Home" },
   { href: "/subjects", icon: BookOpen, label: "Subjects" },
-  { href: "/tests", icon: ClipboardList, label: "Tests" },
+  { href: "/neet-mds", icon: GraduationCap, label: "NEET MDS", badge: "New" },
+  { href: "/subject-test", icon: ClipboardList, label: "Subject Tests" },
   { href: "/ai-tutor", icon: BrainCircuit, label: "AI Tutor" },
   { href: "/viva", icon: Mic, label: "Viva Session" },
   { href: "/progress", icon: Activity, label: "Progress" },
@@ -114,7 +115,10 @@ export function Sidebar() {
               >
                 <item.icon className={cn("w-4.5 h-4.5 shrink-0", isActive ? "text-primary-foreground" : "")} style={{ width: "1.125rem", height: "1.125rem" }} />
                 {item.label}
-                {item.href === "/viva" && (
+                {item.badge && (
+                  <span className="ml-auto text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-semibold">{item.badge}</span>
+                )}
+                {item.href === "/viva" && !item.badge && (
                   <span className="ml-auto text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded-full font-semibold">New</span>
                 )}
               </div>
