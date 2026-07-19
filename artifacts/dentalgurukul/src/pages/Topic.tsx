@@ -342,6 +342,11 @@ export default function Topic() {
                 <div className="flex justify-center pt-2">
                   <Button className="gap-2" onClick={() => setVivaPreviewOpen(true)}>
                     <PlayCircle className="w-4 h-4" /> Start Viva on this topic
+                    {topic.vivaQuestions.length > 0 && (
+                      <span className="ml-1 bg-white/20 text-white text-xs font-semibold rounded-full px-2 py-0.5">
+                        {topic.vivaQuestions.length} Q
+                      </span>
+                    )}
                   </Button>
                 </div>
               </section>

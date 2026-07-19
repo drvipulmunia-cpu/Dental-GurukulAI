@@ -139,8 +139,16 @@ export default function Subjects() {
                                 </p>
 
                                 <div className="flex items-center justify-between text-xs text-muted-foreground mt-auto pt-4 border-t border-gray-100">
-                                  <div className="flex items-center gap-1.5">
-                                    <Clock className="w-3.5 h-3.5" /> {topic.estimatedMinutes} mins
+                                  <div className="flex items-center gap-2.5">
+                                    <div className="flex items-center gap-1.5">
+                                      <Clock className="w-3.5 h-3.5" /> {topic.estimatedMinutes} mins
+                                    </div>
+                                    {topic.vivaQuestions.length > 0 && (
+                                      <div className="flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 rounded-full px-1.5 py-0.5 font-medium">
+                                        <Mic className="w-3 h-3" />
+                                        {topic.vivaQuestions.length} Q
+                                      </div>
+                                    )}
                                   </div>
                                   <div className="flex items-center gap-1.5 font-medium text-primary">
                                     {isCompleted ? "Review" : "Start"} <PlayCircle className="w-4 h-4" />
