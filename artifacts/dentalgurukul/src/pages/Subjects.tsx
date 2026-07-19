@@ -5,12 +5,15 @@ import { useProgress } from "@/hooks/useProgress";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { ChevronDown, ChevronUp, Clock, Star, PlayCircle, BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { VivaPreviewModal } from "@/components/VivaPreviewModal";
+import { ChevronDown, ChevronUp, Clock, Star, PlayCircle, BookOpen, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Subjects() {
   const { progress } = useProgress();
   const [expandedSubject, setExpandedSubject] = useState<string | null>(subjectsData[0].slug);
+  const [vivaModal, setVivaModal] = useState<{ topicTitle: string; subjectTitle: string } | null>(null);
 
   const getSubjectProgress = (subjectSlug: string) => {
     const subject = subjectsData.find(s => s.slug === subjectSlug);
@@ -41,7 +44,7 @@ export default function Subjects() {
           return (
             <Card key={subject.slug} className="overflow-hidden">
               {/* Subject Header */}
-              <div 
+              <div
                 className="p-6 cursor-pointer hover:bg-gray-50 transition-colors select-none"
                 onClick={() => setExpandedSubject(isExpanded ? null : subject.slug)}
                 data-testid={`subject-${subject.slug}`}
@@ -53,9 +56,22 @@ export default function Subjects() {
                     </div>
                     <h2 className="text-xl font-bold">{subject.title}</h2>
                   </div>
-                  {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-1.5 text-rose-600 border-rose-200 hover:bg-rose-50 hover:border-rose-300"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setVivaModal({ topicTitle: subject.title, subjectTitle: subject.title });
+                      }}
+                    >
+                      <Mic className="w-3.5 h-3.5" /> Practise Viva
+                    </Button>
+                    {isExpanded ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
+                  </div>
                 </div>
-                
+
                 <div className="flex items-center gap-4">
                   <div className="flex-1">
                     <Progress value={percent} className="h-2" />
@@ -71,7 +87,17 @@ export default function Subjects() {
                 <div className="border-t border-border bg-gray-50/50 p-6 space-y-8">
                   {subject.units.map((unit) => (
                     <div key={unit.id} className="space-y-4">
-                      <h3 className="font-semibold text-lg text-foreground px-1">{unit.title}</h3>
+                      <div className="flex items-center justify-between px-1">
+                        <h3 className="font-semibold text-lg text-foreground">{unit.title}</h3>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5 text-rose-600 border-rose-200 hover:bg-rose-50 hover:border-rose-300"
+                          onClick={() => setVivaModal({ topicTitle: unit.title, subjectTitle: subject.title })}
+                        >
+                          <Mic className="w-3.5 h-3.5" /> Practise Viva
+                        </Button>
+                      </div>
                       <div className="grid sm:grid-cols-2 gap-4">
                         {unit.topics.map((topic) => {
                           const tProg = progress[topic.slug];
@@ -87,7 +113,7 @@ export default function Subjects() {
                                 <div className="flex justify-between items-start mb-3">
                                   <div className="flex gap-2">
                                     <Badge variant={
-                                      topic.difficulty === 'easy' ? 'secondary' : 
+                                      topic.difficulty === 'easy' ? 'secondary' :
                                       topic.difficulty === 'medium' ? 'default' : 'destructive'
                                     } className={cn(
                                       topic.difficulty === 'easy' && "bg-green-100 text-green-800 hover:bg-green-100",
@@ -106,12 +132,12 @@ export default function Subjects() {
                                     <Badge className="bg-green-100 text-green-700 hover:bg-green-100">Mastered</Badge>
                                   )}
                                 </div>
-                                
+
                                 <h4 className="font-bold text-base mb-2 group-hover:text-primary transition-colors">{topic.title}</h4>
                                 <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
                                   {topic.shortDescription}
                                 </p>
-                                
+
                                 <div className="flex items-center justify-between text-xs text-muted-foreground mt-auto pt-4 border-t border-gray-100">
                                   <div className="flex items-center gap-1.5">
                                     <Clock className="w-3.5 h-3.5" /> {topic.estimatedMinutes} mins
@@ -133,6 +159,15 @@ export default function Subjects() {
           );
         })}
       </div>
+
+      {vivaModal && (
+        <VivaPreviewModal
+          open={!!vivaModal}
+          onOpenChange={(open) => { if (!open) setVivaModal(null); }}
+          topicTitle={vivaModal.topicTitle}
+          subjectTitle={vivaModal.subjectTitle}
+        />
+      )}
     </div>
   );
 }
