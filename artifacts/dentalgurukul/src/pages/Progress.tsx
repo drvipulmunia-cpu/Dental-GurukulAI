@@ -1,15 +1,17 @@
 import { useProgress } from "@/hooks/useProgress";
+import { useBookmarks } from "@/hooks/useBookmarks";
 import { subjectsData } from "@/data/subjects";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Flame, Star, Trophy, Target, BookOpen, AlertTriangle, TrendingUp, Clock, CheckCircle2, BarChart3 } from "lucide-react";
+import { Flame, Star, Trophy, Target, BookOpen, AlertTriangle, TrendingUp, Clock, CheckCircle2, BarChart3, Bookmark, Trash2 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, RadarChart, Radar, PolarGrid, PolarAngleAxis } from "recharts";
 import { isPast } from "date-fns";
 import { Link } from "wouter";
 
 export default function ProgressDashboard() {
   const { progress, xp, streak, getBadges } = useProgress();
+  const { bookmarks, removeBookmark, bookmarkCount } = useBookmarks();
 
   const badges = getBadges();
 
@@ -407,6 +409,53 @@ export default function ProgressDashboard() {
             <div className="text-center py-8 text-muted-foreground">
               <BookOpen className="w-10 h-10 mx-auto mb-2 opacity-30" />
               <p className="text-sm">Complete post-tests to see your attempt history here.</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base flex items-center gap-2">
+            <Bookmark className="w-4 h-4 text-amber-500" />
+            Bookmarked Viva Questions
+            {bookmarkCount > 0 && (
+              <Badge className="ml-1 bg-amber-100 text-amber-800 border-none text-xs">{bookmarkCount}</Badge>
+            )}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {bookmarks.length > 0 ? (
+            <div className="space-y-3">
+              {bookmarks.map(bm => (
+                <div key={bm.id} className="rounded-xl border border-border bg-amber-50/40 p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-foreground">Q: {bm.question}</p>
+                      <p className="text-sm text-muted-foreground mt-1"><span className="font-semibold text-primary mr-1">A:</span>{bm.answer}</p>
+                    </div>
+                    <button
+                      onClick={() => removeBookmark(bm.id)}
+                      title="Remove bookmark"
+                      className="p-1.5 rounded-md text-gray-300 hover:text-red-500 transition-colors shrink-0"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Link href={`/topic/${bm.subjectSlug}/${bm.topicSlug}`}>
+                      <span className="text-xs font-medium text-primary hover:underline cursor-pointer">{bm.topicTitle}</span>
+                    </Link>
+                    <span className="text-xs text-muted-foreground">·</span>
+                    <span className="text-xs text-muted-foreground">{bm.subjectTitle}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8 text-muted-foreground">
+              <Bookmark className="w-10 h-10 mx-auto mb-2 opacity-20" />
+              <p className="text-sm">No bookmarks yet. Tap the bookmark icon on any viva question to save it here.</p>
             </div>
           )}
         </CardContent>

@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube, MessageCircle, Mic, Hash } from "lucide-react";
+import { ChevronLeft, BrainCircuit, Sparkles, AlertCircle, FileText, CheckCircle2, PlayCircle, BookOpen, Key, Link2, Youtube, MessageCircle, Mic, Hash, Bookmark, BookmarkCheck } from "lucide-react";
+import { useBookmarks } from "@/hooks/useBookmarks";
 import { Input } from "@/components/ui/input";
 
 const QUESTION_COUNTS = [5, 7, 10];
@@ -19,6 +20,7 @@ export default function Topic() {
   const [, navigate] = useLocation();
   
   const { markTopicOpened, getTopicProgress } = useProgress();
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const [aiQuery, setAiQuery] = useState("");
   const [aiResponse, setAiResponse] = useState<string | null>(null);
   const [vivaPreviewOpen, setVivaPreviewOpen] = useState(false);
@@ -302,19 +304,43 @@ export default function Topic() {
                   <PlayCircle className="w-6 h-6 text-primary" /> Viva Prep
                 </h2>
                 <div className="space-y-4">
-                  {topic.vivaQuestions.map((vq, i) => (
-                    <details key={i} className="group bg-gray-50 border border-border rounded-xl [&_summary::-webkit-details-marker]:hidden">
-                      <summary className="flex items-center justify-between p-4 font-medium cursor-pointer list-none text-foreground hover:text-primary transition-colors">
-                        <span>Q: {vq.q}</span>
-                        <span className="transition group-open:rotate-180">
-                          <ChevronLeft className="w-5 h-5 -rotate-90" />
-                        </span>
-                      </summary>
-                      <div className="px-4 pb-4 pt-0 text-muted-foreground text-sm border-t border-border mt-2 pt-3">
-                        <span className="font-semibold text-primary mr-2">A:</span>{vq.a}
-                      </div>
-                    </details>
-                  ))}
+                  {topic.vivaQuestions.map((vq, i) => {
+                    const bookmarked = isBookmarked(vq.q, topic.slug);
+                    return (
+                      <details key={i} className="group bg-gray-50 border border-border rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                        <summary className="flex items-center justify-between p-4 font-medium cursor-pointer list-none text-foreground hover:text-primary transition-colors">
+                          <span className="flex-1 pr-2">Q: {vq.q}</span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              onClick={e => {
+                                e.preventDefault();
+                                toggleBookmark({
+                                  question: vq.q,
+                                  answer: vq.a,
+                                  topicTitle: topic.title,
+                                  topicSlug: topic.slug,
+                                  subjectSlug: subjectSlug || '',
+                                  subjectTitle: topic.subjectTitle || subject.title,
+                                });
+                              }}
+                              title={bookmarked ? 'Remove bookmark' : 'Bookmark this question'}
+                              className={`p-1 rounded-md transition-colors ${bookmarked ? 'text-amber-500 hover:text-amber-700' : 'text-gray-300 hover:text-amber-400'}`}
+                            >
+                              {bookmarked
+                                ? <BookmarkCheck className="w-4 h-4" />
+                                : <Bookmark className="w-4 h-4" />}
+                            </button>
+                            <span className="transition group-open:rotate-180">
+                              <ChevronLeft className="w-5 h-5 -rotate-90" />
+                            </span>
+                          </div>
+                        </summary>
+                        <div className="px-4 pb-4 pt-3 text-muted-foreground text-sm border-t border-border">
+                          <span className="font-semibold text-primary mr-2">A:</span>{vq.a}
+                        </div>
+                      </details>
+                    );
+                  })}
                 </div>
                 <div className="flex justify-center pt-2">
                   <Button className="gap-2" onClick={() => setVivaPreviewOpen(true)}>
