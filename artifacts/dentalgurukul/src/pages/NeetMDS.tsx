@@ -38,10 +38,40 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const MODE_CONFIG: Record<Mode, { label: string; emoji: string; desc: string }> = {
-  neet:       { label: 'NEET MDS',   emoji: '🎓', desc: '8 clinical subjects' },
-  foundation: { label: 'Foundation', emoji: '🔬', desc: 'Basic sciences banks' },
+  neet:       { label: 'NEET MDS',   emoji: '🎓', desc: '10 subjects (full syllabus)' },
+  foundation: { label: 'Foundation', emoji: '🔬', desc: 'All basic science banks' },
   chapter:    { label: 'By Chapter', emoji: '📄', desc: 'DA-DH PDF chapters' },
 };
+
+// DA & DH from subjectMCQBanks included in the NEET subject list
+const DA_DH_SLUGS = ['dental-anatomy', 'oral-histology'];
+const daDhBanks = subjectMCQBanks
+  .filter(b => DA_DH_SLUGS.includes(b.slug))
+  .map(b => ({
+    ...b,
+    color: b.slug === 'dental-anatomy' ? 'bg-cyan-50 border-cyan-200' : 'bg-blue-50 border-blue-200',
+  }));
+
+// Unified MCQ lookup: searches neetMCQBanks, subjectMCQBanks, chapterMCQBanks
+const ALL_BANKS: SubjectBank[] = [...neetMCQBanks, ...subjectMCQBanks, ...chapterMCQBanks];
+
+function allBankCounts(slug: string): Record<Difficulty | 'all', number> {
+  const bank = ALL_BANKS.find(b => b.slug === slug);
+  if (!bank) return { easy: 0, medium: 0, hard: 0, all: 0 };
+  return {
+    easy: bank.mcqs.filter(q => q.difficulty === 'easy').length,
+    medium: bank.mcqs.filter(q => q.difficulty === 'medium').length,
+    hard: bank.mcqs.filter(q => q.difficulty === 'hard').length,
+    all: bank.mcqs.length,
+  };
+}
+
+function allBankMCQs(slug: string, diff: Difficulty | 'all'): BankMCQ[] {
+  const bank = ALL_BANKS.find(b => b.slug === slug);
+  if (!bank) return [];
+  if (diff === 'all') return bank.mcqs;
+  return bank.mcqs.filter(q => q.difficulty === diff);
+}
 
 export default function NeetMDS() {
   const { addXp } = useProgress();
@@ -70,21 +100,19 @@ export default function NeetMDS() {
     }
   }, [timeLeft, timerActive, phase]);
 
+  // NEET mode = DA + DH (basic sciences) + 8 clinical NEET subjects
   const activeBanks: SubjectBank[] =
-    mode === 'neet' ? neetMCQBanks :
+    mode === 'neet' ? [...daDhBanks, ...neetMCQBanks] :
     mode === 'foundation' ? subjectMCQBanks :
     chapterMCQBanks;
 
+  // Unified lookup — works across all modes since we use ALL_BANKS
   const getCountsFn = useCallback((slug: string) =>
-    mode === 'neet' ? getNeetCounts(slug) :
-    mode === 'foundation' ? getMCQCounts(slug) :
-    getChapterCounts(slug),
+    mode === 'chapter' ? getChapterCounts(slug) : allBankCounts(slug),
   [mode]);
 
   const getMCQsFn = useCallback((slug: string, diff: Difficulty | 'all') =>
-    mode === 'neet' ? getNeetMCQsByDifficulty(slug, diff) :
-    mode === 'foundation' ? getBankMCQsByDifficulty(slug, diff) :
-    getChapterMCQsByDifficulty(slug, diff),
+    mode === 'chapter' ? getChapterMCQsByDifficulty(slug, diff) : allBankMCQs(slug, diff),
   [mode]);
 
   const startTest = useCallback(() => {
