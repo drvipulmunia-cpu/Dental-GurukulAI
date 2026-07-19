@@ -27,7 +27,7 @@ import {
   X,
 } from "lucide-react";
 
-type Phase = "setup" | "loading" | "active" | "reviewing" | "complete";
+type Phase = "setup" | "loading" | "active" | "evaluating" | "reviewing" | "complete";
 
 interface QARecord {
   question: string;
@@ -139,6 +139,7 @@ export default function VivaSession() {
     const trimmedAnswer = currentAnswer.trim();
     if (!trimmedAnswer || isLoading) return;
     setIsLoading(true);
+    setPhase("evaluating");
 
     try {
       const evalData = (await callVivaApi("viva-evaluate", {
@@ -160,6 +161,7 @@ export default function VivaSession() {
       setCurrentAnswer("");
       setPhase("reviewing");
     } catch {
+      setPhase("active");
       alert("Failed to evaluate answer. Please try again.");
     } finally {
       setIsLoading(false);
@@ -284,6 +286,44 @@ export default function VivaSession() {
                   Your AI examiner is generating the first question on{" "}
                   <span className="font-medium text-violet-700">{topic}</span>
                 </p>
+              </div>
+            </motion.div>
+          )}
+
+          {phase === "evaluating" && (
+            <motion.div
+              key="evaluating"
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              className="flex flex-col items-center justify-center py-24 gap-6"
+            >
+              <div className="relative">
+                <div className="bg-gradient-to-br from-violet-600 to-purple-700 p-5 rounded-2xl shadow-lg">
+                  <Sparkles className="w-10 h-10 text-white animate-spin" />
+                </div>
+                <motion.div
+                  className="absolute inset-0 rounded-2xl bg-violet-400/30"
+                  animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
+              <div className="text-center space-y-2">
+                <p className="text-xl font-semibold text-foreground">Reviewing your answer…</p>
+                <p className="text-sm text-muted-foreground">
+                  Your examiner is evaluating your response on{" "}
+                  <span className="font-medium text-violet-700">{topic}</span>
+                </p>
+              </div>
+              <div className="flex gap-1.5">
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    className="w-2 h-2 rounded-full bg-violet-400"
+                    animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }}
+                    transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.2 }}
+                  />
+                ))}
               </div>
             </motion.div>
           )}
