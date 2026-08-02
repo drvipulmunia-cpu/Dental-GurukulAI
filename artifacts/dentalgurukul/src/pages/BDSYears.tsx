@@ -149,7 +149,7 @@ function getSubjectLabel(source: BankSource, slug: string): string {
 // ────────────────────────────────────────────────────────────────────────────
 
 export default function BDSYears() {
-  const { addXP } = useProgress();
+  const { addXp } = useProgress();
 
   const [phase, setPhase]         = useState<Phase>('year-select');
   const [yearIdx, setYearIdx]     = useState<number | null>(null);
@@ -213,7 +213,7 @@ export default function BDSYears() {
       if (xp > 0) addXp(xp);
       setPhase('results');
     }
-  }, [current, questions, selected, addXP]);
+  }, [current, questions, selected, addXp]);
 
   const resetToSubjects = () => {
     setPhase('subject-select');

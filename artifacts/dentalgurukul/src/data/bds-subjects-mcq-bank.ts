@@ -239,61 +239,61 @@ export const bdsMCQBanks: SubjectBank[] = [
   // 1st BDS
   {
     slug: 'biochemistry',
-
     title: 'Biochemistry',
     subtitle: "Based on Harper's Biochemistry 26th ed. and Lippincott's Illustrated Biochemistry",
+    color: 'from-purple-500 to-violet-600',
     mcqs: biochemistryMCQs,
   },
   {
     slug: 'physiology',
-
     title: 'Physiology',
-    subtitle: 'Based on Guyton & Hall Medical Physiology 11th ed. and Ganong\'s Review of Medical Physiology',
+    subtitle: "Based on Guyton & Hall Medical Physiology 11th ed. and Ganong's Review of Medical Physiology",
+    color: 'from-blue-500 to-cyan-600',
     mcqs: physiologyMCQs,
   },
   {
     slug: 'anatomy',
-
     title: 'Anatomy',
     subtitle: 'Head & Neck, Neuroanatomy, and General Anatomy for dental students',
+    color: 'from-green-500 to-emerald-600',
     mcqs: anatomyMCQs,
   },
   // 2nd BDS
   {
     slug: 'general-pathology',
-
     title: 'General Pathology',
     subtitle: "Based on Robbins & Cotran Pathologic Basis of Disease 8th ed.",
+    color: 'from-red-500 to-rose-600',
     mcqs: generalPathologyMCQs,
   },
   {
     slug: 'microbiology',
-
     title: 'General Microbiology',
     subtitle: "Based on Gillespie's Principles and Practice of Clinical Bacteriology",
+    color: 'from-orange-500 to-amber-600',
     mcqs: microbiologyMCQs,
   },
   // 3rd BDS
   {
     slug: 'general-surgery',
-
     title: 'General Surgery',
     subtitle: "Based on Bailey & Love's Short Practice of Surgery 25th ed. and Surgery Principles",
+    color: 'from-teal-500 to-green-600',
     mcqs: generalSurgeryMCQs,
   },
   {
     slug: 'general-medicine',
-
     title: 'General Medicine',
     subtitle: 'Core medical knowledge for BDS clinical students',
+    color: 'from-indigo-500 to-blue-600',
     mcqs: generalMedicineMCQs,
   },
   // Final BDS
   {
     slug: 'oral-radiology',
-
     title: 'Oral Radiology',
     subtitle: 'Radiographic techniques, anatomy, pathology and radiation protection',
+    color: 'from-slate-500 to-gray-600',
     mcqs: oralRadiologyMCQs,
   },
 ];

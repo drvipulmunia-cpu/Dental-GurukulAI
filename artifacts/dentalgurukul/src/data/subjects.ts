@@ -2,6 +2,7 @@ import { dentalMaterialsSubject } from './dental-materials';
 import { conservativeDentistrySubject } from './conservative-dentistry';
 import { endodonticsSubject } from './endodontics';
 import { dahMCQBank } from './da-dh-mcqs';
+import { oralSurgerySubject } from './oral-surgery';
 
 export interface MCQ {
   id: string;
@@ -2232,6 +2233,7 @@ Risk: 40x increased risk of <strong>MALT lymphoma</strong>.</p>
   dentalMaterialsSubject,
   conservativeDentistrySubject,
   endodonticsSubject,
+  oralSurgerySubject,
 ];
 
 subjectsData.forEach(subject => {
