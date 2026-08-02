@@ -114,13 +114,18 @@ export default function Topic() {
           <div className="p-6 md:p-10 max-w-3xl mx-auto space-y-10 pb-32">
             
             <header>
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide uppercase">
                   {topic.subjectTitle}
                 </span>
                 {topic.highYield && (
                   <span className="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold tracking-wide uppercase flex items-center gap-1">
                     <Sparkles className="w-3 h-3" /> High Yield
+                  </span>
+                )}
+                {topic.vivaQuestions.length > 0 && (
+                  <span className="px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 text-xs font-semibold tracking-wide flex items-center gap-1">
+                    <Mic className="w-3 h-3" /> {topic.vivaQuestions.length} viva Q
                   </span>
                 )}
               </div>
