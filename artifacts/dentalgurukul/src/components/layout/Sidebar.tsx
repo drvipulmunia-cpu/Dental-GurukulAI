@@ -130,7 +130,7 @@ export function Sidebar() {
       {/* Footer */}
       <div className="p-4 border-t border-border">
         <div className="bg-gradient-to-r from-violet-50 to-blue-50 border border-violet-100 rounded-xl p-3">
-          <p className="text-xs font-semibold text-violet-800">Phase 1 — Beta</p>
+          <p className="text-xs font-semibold text-violet-800">DentalGurukul AI</p>
           <p className="text-[11px] text-violet-600 mt-0.5">3 subjects · 30 topics · AI Mentor</p>
         </div>
       </div>

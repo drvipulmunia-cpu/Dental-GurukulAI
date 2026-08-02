@@ -49,7 +49,7 @@ const stats = [
   { value: "30", label: "Topics Covered", icon: BookOpen },
   { value: "3", label: "Core Subjects", icon: Target },
   { value: "AI", label: "Powered Mentor", icon: BrainCircuit },
-  { value: "Free", label: "Beta Access", icon: Star },
+  { value: "Free", label: "Access", icon: Star },
 ];
 
 const targetAudience = [
@@ -71,7 +71,7 @@ export default function Landing() {
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
             <span className="font-bold text-lg text-foreground">DentalGurukul</span>
-            <span className="hidden sm:block text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-semibold uppercase tracking-wide">AI Beta</span>
+            <span className="hidden sm:block text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-semibold uppercase tracking-wide">AI</span>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/login">
@@ -96,7 +96,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-8 border border-primary/20">
             <Zap className="w-4 h-4" />
-            AI-Powered Dental Education — Phase 1 Beta
+            AI-Powered Dental Education
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.1]">
@@ -111,7 +111,7 @@ export default function Landing() {
           </p>
 
           <div className="flex flex-wrap gap-2 justify-center mb-10 text-sm text-muted-foreground">
-            {["✓ AI Mentor that teaches, not just answers", "✓ AI Viva Examiner", "✓ Spaced revision engine", "✓ Free beta access"].map((t) => (
+            {["✓ AI Mentor that teaches, not just answers", "✓ AI Viva Examiner", "✓ Spaced revision engine", "✓ Free access"].map((t) => (
               <span key={t} className="bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-medium">{t}</span>
             ))}
           </div>
@@ -209,7 +209,7 @@ export default function Landing() {
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">Phase 1 Curriculum</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Curriculum</h2>
             <p className="text-muted-foreground">30 topics across 3 core subjects, with more coming.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -256,7 +256,7 @@ export default function Landing() {
             <Users className="w-4 h-4" /> Join students already using DentalGurukul
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Study Smarter?</h2>
-          <p className="text-muted-foreground mb-8">Free during beta. No credit card required. Start in 30 seconds.</p>
+          <p className="text-muted-foreground mb-8">Free to join. No credit card required. Start in 30 seconds.</p>
           <Link href="/signup">
             <Button size="lg" className="h-14 px-10 text-base shadow-md shadow-primary/25">
               Create Your Free Account <ChevronRight className="w-5 h-5 ml-1" />
@@ -273,7 +273,6 @@ export default function Landing() {
               <GraduationCap className="w-4 h-4 text-white" />
             </div>
             <span className="font-semibold text-foreground">DentalGurukul AI</span>
-            <span>— Phase 1 Beta</span>
           </div>
           <p>Built for BDS students, NEET MDS aspirants & dental clinicians.</p>
         </div>
