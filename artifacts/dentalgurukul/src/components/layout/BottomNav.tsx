@@ -1,13 +1,13 @@
 import { Link, useLocation } from "wouter";
-import { BookOpen, Home, Activity, BrainCircuit, GraduationCap } from "lucide-react";
+import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, BookMarked } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/home", icon: Home, label: "Home" },
-  { href: "/subjects", icon: BookOpen, label: "Subjects" },
-  { href: "/neet-mds", icon: GraduationCap, label: "NEET MDS" },
-  { href: "/ai-tutor", icon: BrainCircuit, label: "AI" },
-  { href: "/progress", icon: Activity, label: "Progress" },
+  { href: "/home",      icon: Home,         label: "Home" },
+  { href: "/bds-years", icon: BookMarked,   label: "BDS" },
+  { href: "/neet-mds",  icon: GraduationCap,label: "NEET" },
+  { href: "/ai-tutor",  icon: BrainCircuit, label: "AI" },
+  { href: "/progress",  icon: Activity,     label: "Progress" },
 ];
 
 export function BottomNav() {

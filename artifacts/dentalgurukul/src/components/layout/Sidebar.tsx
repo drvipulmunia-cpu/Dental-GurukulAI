@@ -1,18 +1,19 @@
 import { Link, useLocation } from "wouter";
-import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, Flame, Star, Mic, ClipboardList } from "lucide-react";
+import { BookOpen, Home, Activity, BrainCircuit, GraduationCap, Flame, Star, Mic, ClipboardList, BookMarked } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/context/UserContext";
 import { useProgress } from "@/hooks/useProgress";
 import { Progress } from "@/components/ui/progress";
 
 const navItems: { href: string; icon: React.ElementType; label: string; badge?: string }[] = [
-  { href: "/home", icon: Home, label: "Home" },
-  { href: "/subjects", icon: BookOpen, label: "Subjects" },
-  { href: "/neet-mds", icon: GraduationCap, label: "NEET MDS", badge: "New" },
-  { href: "/subject-test", icon: ClipboardList, label: "Subject Tests" },
-  { href: "/ai-tutor", icon: BrainCircuit, label: "AI Tutor" },
-  { href: "/viva", icon: Mic, label: "Viva Session" },
-  { href: "/progress", icon: Activity, label: "Progress" },
+  { href: "/home",        icon: Home,          label: "Home" },
+  { href: "/subjects",    icon: BookOpen,      label: "Subjects" },
+  { href: "/bds-years",   icon: BookMarked,    label: "BDS Years", badge: "New" },
+  { href: "/neet-mds",    icon: GraduationCap, label: "NEET MDS" },
+  { href: "/subject-test",icon: ClipboardList, label: "Subject Tests" },
+  { href: "/ai-tutor",    icon: BrainCircuit,  label: "AI Tutor" },
+  { href: "/viva",        icon: Mic,           label: "Viva Session" },
+  { href: "/progress",    icon: Activity,      label: "Progress" },
 ];
 
 function getInitials(name: string) {
