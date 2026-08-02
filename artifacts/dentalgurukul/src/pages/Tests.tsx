@@ -172,7 +172,15 @@ export default function Tests() {
                     return (
                       <div key={t.slug} className="flex items-center justify-between p-2.5 rounded-lg border bg-gray-50 hover:bg-white hover:border-primary/30 transition-all">
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium truncate">{t.title}</p>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <p className="text-sm font-medium truncate">{t.title}</p>
+                            {t.vivaQuestions && t.vivaQuestions.length > 0 && (
+                              <div className="flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 rounded-full px-1.5 py-0.5 text-xs font-medium shrink-0">
+                                <Mic className="w-3 h-3" />
+                                {t.vivaQuestions.length} Q
+                              </div>
+                            )}
+                          </div>
                           {postScore !== null && postScore !== undefined && (
                             <p className={cn("text-xs mt-0.5", ml === 'mastered' ? 'text-green-600' : ml === 'good' ? 'text-blue-600' : ml === 'developing' ? 'text-amber-600' : 'text-red-600')}>
                               Post: {postScore}% · {ml}

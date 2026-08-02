@@ -267,8 +267,16 @@ export default function Home() {
                       </div>
                       <p className="font-semibold text-sm truncate">{t.title}</p>
                     </div>
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
-                      <Clock className="w-3 h-3" /> {t.estimatedMinutes}m
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <Clock className="w-3 h-3" /> {t.estimatedMinutes}m
+                      </div>
+                      {t.vivaQuestions && t.vivaQuestions.length > 0 && (
+                        <div className="flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 rounded-full px-1.5 py-0.5 text-xs font-medium">
+                          <Mic className="w-3 h-3" />
+                          {t.vivaQuestions.length} Q
+                        </div>
+                      )}
                     </div>
                     <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                   </div>
