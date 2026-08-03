@@ -1,0 +1,1 @@
+- [BDS Curriculum Architecture](bds-curriculum-arch.md) — how subjects are structured, imported, and wired into the app

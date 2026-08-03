@@ -3,6 +3,19 @@ import { conservativeDentistrySubject } from './conservative-dentistry';
 import { endodonticsSubject } from './endodontics';
 import { dahMCQBank } from './da-dh-mcqs';
 import { oralSurgerySubject } from './oral-surgery';
+import { publicHealthDentistrySubject } from './public-health-dentistry';
+import { pharmacologySubject } from './pharmacology';
+import { anatomySubject } from './anatomy';
+import { biochemistrySubject } from './biochemistry';
+import { physiologySubject } from './physiology';
+import { generalSurgerySubject } from './general-surgery';
+import { orthodonticsSubject } from './orthodontics';
+import { prosthodonticsSubject } from './prosthodontics';
+import { pedodonticsSubject } from './pedodontics';
+import { pathologySubject } from './pathology';
+import { oralRadiologySubject } from './oral-radiology';
+import { oralDiagnosisSubject } from './oral-diagnosis';
+import { periodontologySubject } from './periodontology';
 
 export interface MCQ {
   id: string;
@@ -2234,6 +2247,19 @@ Risk: 40x increased risk of <strong>MALT lymphoma</strong>.</p>
   conservativeDentistrySubject,
   endodonticsSubject,
   oralSurgerySubject,
+  publicHealthDentistrySubject,
+  pharmacologySubject,
+  anatomySubject,
+  biochemistrySubject,
+  physiologySubject,
+  generalSurgerySubject,
+  orthodonticsSubject,
+  prosthodonticsSubject,
+  pedodonticsSubject,
+  pathologySubject,
+  oralRadiologySubject,
+  oralDiagnosisSubject,
+  periodontologySubject,
 ];
 
 subjectsData.forEach(subject => {
